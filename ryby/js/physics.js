@@ -125,6 +125,21 @@ function physStep(P) {
   return out;
 }
 
+// vede od a k b volná cesta široká jako těleso a? (tři paprsky: střed a oba okraje)
+function physClear(P, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, nx = -dy / d * a.r, ny = dx / d * a.r;
+  for (const s of [0, 1, -1]) {
+    let hit = false;
+    P.world.rayCast({ x: a.x + nx * s, y: a.y + ny * s }, { x: b.x + nx * s, y: b.y + ny * s }, fx => {
+      const u = fx.getBody().getUserData();
+      if (u === a || u === b) return -1;
+      hit = true; return 0;
+    });
+    if (hit) return false;
+  }
+  return true;
+}
+
 function physRemove(P, e) {
   if (e.dead) return;
   e.dead = true;

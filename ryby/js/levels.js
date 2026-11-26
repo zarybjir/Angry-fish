@@ -314,7 +314,7 @@ const LEVELS = [
     blocks: [],
     bears: [['medvide', 15.5, 0.4]],
     stars: [11500, 21500],
-    sol: [[10, 0.88]],
+    sol: [[12.5, 0.76]],
   },
   {
     // dvě boudy s kamennými stěnami: zepředu odolají, ledovou střechu prorazí ryby shozené pelikánem
@@ -327,6 +327,18 @@ const LEVELS = [
     bears: [['medvide', 14.5, 0.4], ['medvide', 17.5, 0.4]],
     stars: [14500, 24500],
     sol: [[10, 1, 56]],
+  },
+  {
+    // jeskyně ve skále se střešním komínem: pstruh se do něj nevejde, kandiru ho najde sama
+    id: 'kandiru-2', name: 'Komín', w: 19.5,
+    fish: ['kandiru', 'kandiru', 'kandiru'],
+    rocks: [[13.3, 1.5, 1.4, 3], [16.7, 1.5, 1.4, 3], [14.375, 2.8, 0.75, 0.4], [15.625, 2.8, 0.75, 0.4]],
+    blocks: [
+      ['led', 'kostka', 13.3, 3.4], ['led', 'kostka', 16.7, 3.4],
+    ],
+    bears: [['medved', 15, 0.55]],
+    stars: [13500, 23500],
+    sol: [[57, 0.82]],
   },
   {
     // medvídě v úzké průrvě hned za vysokou skálou: přímo shora se tam dostane žížala přitažená vlascem

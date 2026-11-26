@@ -106,6 +106,7 @@ class Game {
     if (this.state === 'fly' || this.state === 'settle') {
       this.t++;
       if (this.state === 'fly') {
+        if (!f.hit && !f.dead && FLY[f.type]) FLY[f.type](this, f);
         if (this.t % 3 === 0 && !f.dead) this.trail.push(f.x, f.y);
         if (f.hit || f.dead) { // první náraz: ryby se přestanou kutálet a brzy zmizí
           this.state = 'settle'; this.hitT = this.t;

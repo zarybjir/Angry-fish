@@ -274,6 +274,14 @@ test('kandiru: proklouzne nízkým tunelem, kudy pstruh neprojde', () => {
   ok(play({ ...lvl, fish: ['pstruh'] }, [s]).bears === lvl.bears.length, 'pstruh tunelem prošel');
 });
 
+test('kandiru: sama se stočí do komína k medvědovi, bez navádění stejný výstřel mine', () => {
+  const lvl = LEVELS.find(l => l.id === 'kandiru-2'), s = lvl.sol[0], seek = FISH.kandiru.seek;
+  ok(play(lvl, [s]).state === 'won', 'kandiru komín nenašla');
+  FISH.kandiru.seek = { ...seek, rad: 0 };
+  try { ok(play(lvl, [s]).bears === 1, 'výstřel vyhrál i bez navádění'); } finally { FISH.kandiru.seek = seek; }
+  ok(play({ ...lvl, fish: ['pstruh'] }, [s]).bears === 1, 'pstruh komínem prošel');
+});
+
 test('pelikán: plachtí dál než pstruh, shodí ryby pod sebe a po dopadu nedojíždí', () => {
   const dist = f => { const g = lab(f, [], [['medved', 29, 0.55]]); g.shoot(20, 1); while (g.state === 'fly') g.step(); return g.fish.x; };
   ok(dist('pelikan') > dist('pstruh') * 1.3, 'pelikán neplachtí');
