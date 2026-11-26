@@ -21,10 +21,22 @@ function shade(col, k) {
 const hash = s => { let h = 7; for (const ch of s) h = h * 31 + ch.charCodeAt(0) | 0; return h; };
 const P = (strs, ...v) => strs.reduce((a, s, i) => a + s + (i < v.length ? (typeof v[i] === 'number' ? n(v[i]) : v[i]) : ''), '');
 
+// ---------- dodané obrázky ----------
+// snímky z tools/obrazky/rez (vyrábí tools/cut_gfx.js); když snímek chybí, kreslí se vektorem
+const REZ = path.join(__dirname, 'obrazky/rez');
+const rez = fs.existsSync(path.join(REZ, 'rez.json')) ? JSON.parse(fs.readFileSync(path.join(REZ, 'rez.json'), 'utf8')) : {};
+// vloží snímek: šířka w (cm), střed x = cx, spodní okraj y = by
+const img = (name, w, cx, by) => {
+  const [pw, ph] = rez[name], h = w * ph / pw;
+  return P`<image href="data:image/png;base64,${fs.readFileSync(path.join(REZ, name + '.png')).toString('base64')}" x="${cx - w / 2}" y="${by - h}" width="${w}" height="${h}"/>`;
+};
+
 // ---------- medvědi ----------
 // výrazy: klid, mrk (mrknutí), lek (leknutí), zasah, smich
 function bear(type, ex) {
   const b = BEARS[type], r = b.r * 100, col = b.col, line = '#3a2415';
+  // hlava z obrázku: šířka i s ušima ~ průměr fyzikálního tělesa, spodek na okraji kruhu
+  if (rez['bear_' + type + '_' + ex]) return add('bear_' + type + '_' + ex, -1.1 * r, -1.55 * r, 1.1 * r, 1.05 * r, img('bear_' + type + '_' + ex, 2.1 * r, 0, r * 1.02));
   const griz = type === 'grizzly', cub = type === 'medvide', hat = !!b.hat;
   const ey = (hat ? 0.0 : -0.2) * r, ex0 = 0.37 * r, er = (cub ? 0.25 : 0.21) * r;
   let s = '';
