@@ -286,6 +286,13 @@ test('pelikán: plachtí dál než pstruh, shodí ryby pod sebe a po dopadu nedo
   ok(!g.fish || g.fish.x - x0 < 3, 'pelikán po dopadu dojíždí ' + (g.fish && (g.fish.x - x0).toFixed(1)) + ' m');
 });
 
+test('žížala: vlasec ji přitáhne zpět, spadne blíž a do průrvy, kam pstruh nedopadne', () => {
+  const land = s => { const g = lab('zizala', [], [['medved', 29, 0.55]]); g.shoot(30, 1); for (let n = 0; g.state === 'fly'; n++) { if (n === s) ok(g.ability(), 'schopnost'); g.step(); } return g.fish.x; };
+  ok(land(30) < land(-1) - 3, 'přitažená žížala nedopadla blíž');
+  const lvl = LEVELS.find(l => l.id === 'zizala-1'), s = lvl.sol[0];
+  ok(play(lvl, [s]).state === 'won' && play(lvl, [s.slice(0, 2)]).bears === 1, 'bez přitažení má výstřel minout');
+});
+
 test('medvědi: výdrž roste od medvíděte po grizzlyho', () => {
   const b = BEARS;
   ok(b.medvide.hp < b.medved.hp && b.medved.hp < b.kotlik.hp && b.kotlik.hp < b.grizzly.hp, 'výdrž');

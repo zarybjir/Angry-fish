@@ -100,6 +100,7 @@ function fish(type, frame, big) {
   // obrázek: hlava na přední hraně těla, ocas za ním, svisle na střed; nafouknutý na střed i vodorovně
   const nm = 'fish_' + type + '_' + (big ? 'big' : frame);
   if (type === 'pelikan' && !rez[nm]) return pelican(frame);
+  if (type === 'zizala' && !rez[nm]) return worm(frame);
   if (rez[nm]) { const w = big ? 2.8 * r : 2 * lx + 0.62 * r, h = w * rez[nm][1] / rez[nm][0]; return img(nm, w, big ? -w / 2 : lx * 1.04 - w, -h / 2, [0, 0, 0, 0]); }
   const col = f.col, edge = f.edge, fin = shade(col, -0.22), w = (frame ? 1 : -1) * 0.16 * r, rnd = mulberry32(hash(type));
   const st = `stroke="${edge}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -146,6 +147,21 @@ function fish(type, frame, big) {
   const k = type === 'ctverzubec' ? 1.4 : 1, x1 = type === 'stika' ? lx * 1.15 : type === 'sumec' ? lx + r * 0.6 : lx * k;
   const top = Math.max(ly * 1.7, ly * k), bot = Math.max(ly * k, ly * 0.95 + 0.16 * r, type === 'sumec' ? ly * 0.3 + r * 0.8 : 0);
   add('fish_' + type + '_' + (big ? 'big' : frame), Math.min(tx, -lx * k), -top, x1, bot, s);
+}
+
+// žížala: zvlněné článkované tělo; snímky se liší prohnutím
+function worm(frame) {
+  const f = FISH.zizala, r = f.r * 100, lx = r * f.lx, ly = r * f.ly, e = f.edge, k = frame ? 1 : -1;
+  const pts = []; for (let i = 0; i <= 8; i++) { const x = -lx * 1.3 + i * lx * 2.3 / 8; pts.push([x, Math.sin(i * 0.9) * ly * 0.45 * k]); }
+  const path = 'M' + pts.map(p => n(p[0]) + ',' + n(p[1])).join(' L');
+  let s = P`<path d="${path}" fill="none" stroke="${e}" stroke-width="${ly * 2 + 10}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += P`<path d="${path}" fill="none" stroke="${f.col}" stroke-width="${ly * 2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (let i = 1; i < 8; i++) s += P`<ellipse cx="${pts[i][0]}" cy="${pts[i][1]}" rx="2.5" ry="${ly * 0.85}" fill="${shade(f.col, -0.2)}"/>`;
+  s += P`<ellipse cx="${pts[3][0]}" cy="${pts[3][1]}" rx="${lx * 0.12}" ry="${ly * 1.05}" fill="${f.belly}" stroke="${e}" stroke-width="3"/>`;
+  const [hx, hy] = pts[8];
+  s += P`<circle cx="${hx - ly * 0.2}" cy="${hy - ly * 0.3}" r="${ly * 0.42}" fill="#fff" stroke="${e}" stroke-width="3"/><circle cx="${hx - ly * 0.1}" cy="${hy - ly * 0.28}" r="${ly * 0.22}" fill="#1c1c1c"/>`;
+  s += P`<path d="M${hx - ly * 0.3},${hy + ly * 0.35} q${ly * 0.3},${ly * 0.25} ${ly * 0.6},0" fill="none" stroke="${e}" stroke-width="3" stroke-linecap="round"/>`;
+  add('fish_zizala_' + frame, -lx * 1.3 - ly - 5, -ly * 1.6 - 5, lx + ly + 5, ly * 1.6 + 5, s);
 }
 
 // pelikán: bílé tělo, křídlo nahoře / dole podle snímku, velký zobák s vakem

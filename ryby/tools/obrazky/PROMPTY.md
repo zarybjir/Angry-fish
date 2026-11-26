@@ -72,6 +72,12 @@ Match the art style, outline and shading of the attached image exactly. A sprite
 Match the art style, outline and shading of the attached image exactly. A sprite sheet of the same cartoon pelican character in 2 frames side by side, not touching, seen exactly from the side, flying and facing right. Both frames are identical except the wings: in frame 1 the wings are raised up, in frame 2 lowered down. A plump compact white body that fits roughly in a circle, a small round head, a big long orange beak with a large stretchy throat pouch, grey wing tips, short legs tucked in, one big expressive eye with a cheerful determined look. Polished premium mobile game art. Hand-painted 2D cartoon illustration with a thick dark brown outline, smooth soft shading, a gentle highlight on top and a subtle rim light, rich saturated but not neon colors, simple readable shapes, charming and funny, no gore. Original character design. Solid flat pure magenta background (#FF00FF), completely uniform, no gradient, no shadow on the background, no glow around the characters, no ground, no text, no watermark. 16:9 image.
 ```
 
+## zizala
+
+```
+Match the art style, outline and shading of the attached image exactly. A sprite sheet of the same cartoon earthworm character in 2 frames side by side, not touching, seen exactly from the side, stretched out horizontally with the head on the right. Both frames are identical except the body curve: in frame 1 the body waves gently up in the middle, in frame 2 gently down. A plump pinkish-red earthworm with soft ring segments and a lighter band (clitellum) near the front, one big expressive eye and a cheerful determined smile, no hook, no fishing line. Polished premium mobile game art. Hand-painted 2D cartoon illustration with a thick dark brown outline, smooth soft shading, a gentle highlight on top and a subtle rim light, rich saturated but not neon colors, simple readable shapes, charming and funny, no gore. Original character design. Solid flat pure magenta background (#FF00FF), completely uniform, no gradient, no shadow on the background, no glow around the characters, no ground, no text, no watermark. 16:9 image.
+```
+
 ## led
 
 ```

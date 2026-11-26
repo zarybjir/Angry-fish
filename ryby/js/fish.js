@@ -40,6 +40,14 @@ const ABILITY = {
     g.ev.push({ k: 'ab', m: f.type, x: f.x, y: f.y });
   },
 
+  // žížala: vlasec ji trhne zpět, takže spadne blíž
+  zizala(g, f) {
+    const a = FISH.zizala.ab;
+    f.vx *= a.k; f.vy += a.up;
+    f.body.setLinearVelocity({ x: f.vx, y: f.vy });
+    g.ev.push({ k: 'ab', m: f.type, x: f.x, y: f.y });
+  },
+
   uhor(g, f) {
     const a = FISH.uhor.ab, to = [];
     for (const e of g.P.ents) {

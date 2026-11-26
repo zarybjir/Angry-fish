@@ -233,6 +233,11 @@ const R = {
       x -= f.r * (f.lx + 0.62);
     }
     c.strokeStyle = '#f4f4f4'; c.lineWidth = 0.035;
+    const f = g.fish; // ryba na vlasci (žížala): vlasec od špičky prutu, mírně prověšený
+    if (f && !f.dead && FISH[f.type].line) {
+      const fx = lerp(f.px, f.x, g.alpha), fy = lerp(f.py, f.y, g.alpha);
+      c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo((tx + fx) / 2, Math.min(ty, fy) - 0.15 * Math.hypot(fx - tx, fy - ty) * 0.1, fx, fy); c.stroke();
+    }
     if (!onSling) { c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx - 0.05, ty - 0.5 + Math.abs(k)); c.stroke(); return; }
     const fx = SLING.x + g.pull.x, fy = SLING.y + g.pull.y;
     c.beginPath(); c.moveTo(tx, ty); c.lineTo(fx, fy); c.stroke();
@@ -322,6 +327,7 @@ const R = {
         this.ring(e.x, e.y, e.r, '#fff27a');
         for (let i = 0; i < e.to.length; i += 2) this.bolt(e.x, e.y, e.to[i], e.to[i + 1]);
       } else this.puff(e.x, e.y, e.m === 'stika' ? 7 : 4, 0.3, '#fff');
+      if (e.m === 'zizala') this.snap = 1; // prut cukne, jak vlasec přitáhne
     }
     else if (e.k === 'win') // body za nevystřelené ryby nad frontou
       for (let i = 0; i < e.n; i++) this.text(SLING.x - 1 - i * 0.8, 1.1 + (i & 1) * 0.6, '+' + SCORE.fish, 0.5, '#ffe27a').wait = 0.3 + i * 0.25;

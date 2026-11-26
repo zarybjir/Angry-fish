@@ -328,4 +328,14 @@ const LEVELS = [
     stars: [14500, 24500],
     sol: [[10, 1, 56]],
   },
+  {
+    // medvídě v úzké průrvě hned za vysokou skálou: přímo shora se tam dostane žížala přitažená vlascem
+    id: 'zizala-1', name: 'Průrva', w: 17,
+    fish: ['zizala', 'zizala', 'pstruh'],
+    rocks: [[12, 2, 0.8, 4], [14.6, 1.5, 1.6, 3]],
+    blocks: [],
+    bears: [['medvide', 13.1, 0.4]],
+    stars: [11500, 21500],
+    sol: [[38, 0.82, 60]],
+  },
 ];

@@ -70,6 +70,9 @@ const FISH = {
   // na klepnutí shodí z vaku n ryb typu fish s rozestupem gap
   pelikan:    { r: 0.36, dens: 3, rest: 0.05, fric: 0.9, grav: 0.35, land: 2.5, dmg: { led: 1, drevo: 0.8, kamen: 0.5, bear: 1 },
                 ab: { n: 3, fish: 'pstruh', gap: 1.5 }, lx: 1.3, ly: 0.9, col: '#f4f1ea', belly: '#e9e2d2', edge: '#3d3a36' },
+  // žížala: zůstává na vlasci (line); klepnutí ji přitáhne zpět: vodorovná rychlost × k, svislá + up
+  zizala:     { r: 0.2, dens: 4, rest: 0.1, fric: 0.8, line: true, dmg: { led: 1, drevo: 0.6, kamen: 0.3, bear: 1.6 },
+                ab: { k: 0.25, up: 2 }, lx: 1.8, ly: 0.55, col: '#d9897f', belly: '#efb7a6', edge: '#5a2a26' },
 };
 
 // medvědi: poloměr, hustota, výdrž, body; hat = přilba z kotlíku
