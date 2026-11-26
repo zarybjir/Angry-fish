@@ -11,6 +11,7 @@ const R = {
   cam: { x: VIEW.minX, tx: VIEW.minX, st: '' },
   img: null, atl: null, ak: 0, // atlas: zdrojový obrázek, předkreslený canvas, pixely na centimetr
   bg: null,                    // vrstvy pozadí { sky, far, mid, ground }
+  bgi: null,                   // malované obrázky pozadí (gfx/bg_*); dokud nejsou načtené, kreslí se pozadí kódem
 
   init(cv) {
     this.cv = cv;
@@ -21,12 +22,14 @@ const R = {
 
   // načte atlas; hra se spouští až potom
   load() {
-    return new Promise((ok, err) => {
-      const i = new Image();
-      i.onload = () => { this.img = i; this.raster(); ok(); };
-      i.onerror = () => err(new Error('gfx/atlas.svg'));
-      i.src = 'gfx/atlas.svg';
+    const pic = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+    const bg = Promise.all(['obloha.jpg', 'hory.webp', 'les.webp', 'zem.jpg'].map(f => pic('gfx/bg_' + f))).then(([sky, far, mid, ground]) => {
+      if (sky && far && mid && ground) { this.bgi = { sky, far, mid, ground }; this.buildBg(); } // bez některého zůstane pozadí kódem
     });
+    return Promise.all([bg, pic('gfx/atlas.svg').then(i => {
+      if (!i) throw new Error('gfx/atlas.svg');
+      this.img = i; this.raster();
+    })]);
   },
 
   // předkreslí atlas v rozlišení podle displeje (znovu jen když je potřeba výrazně větší)
@@ -38,6 +41,14 @@ const R = {
     a.width = Math.ceil(ATLAS.w * k); a.height = Math.ceil(ATLAS.h * k);
     a.getContext('2d').drawImage(this.img, 0, 0, a.width, a.height);
     this.atl = a; this.ak = a.width / ATLAS.w;
+    const q = ATLAS.s.tex_kamen; // dlaždice kamene (1 m) jako vzor pro skály
+    if (q) {
+      const t = document.createElement('canvas'), w = Math.round((q[2] - 12) * this.ak);
+      t.width = t.height = w;
+      t.getContext('2d').drawImage(a, (q[0] + 6) * this.ak, (q[1] + 6) * this.ak, w, w, 0, 0, w, w);
+      this.rockPat = this.ctx.createPattern(t, 'repeat');
+      this.rockPat.setTransform(new DOMMatrix().scale(1 / w));
+    }
   },
 
   resize() {
@@ -80,6 +91,7 @@ const R = {
     const mk = (w, h) => { const cv = document.createElement('canvas'); cv.width = Math.ceil(w * d); cv.height = Math.ceil(h * d); const c = cv.getContext('2d'); c.scale(d, d); return [cv, c]; };
     const tile = Math.max(W, 900), bg = this.bg = { tile };
     let cv, c;
+    if (this.bgi) return this.buildBgImg(mk);
     // obloha: plynulý přechod a slunce jako plochý kotouč
     [cv, c] = mk(W, H); bg.sky = cv;
     const g = c.createLinearGradient(0, 0, 0, H);
@@ -132,6 +144,26 @@ const R = {
     c.fillStyle = '#8fd669'; c.fillRect(0, 0.35, GT, 0.07);
   },
 
+  // pozadí z malovaných obrázků: obloha přes celý obraz; hory, les a zem se opakují střídavě
+  // s vlastním zrcadlením, takže na sebe navazují i bez upraveného okraje
+  buildBgImg(mk) {
+    const W = this.W, H = this.H, b = this.bg, I = this.bgi;
+    const mirror = (c, img, tw, th, y) => { c.drawImage(img, 0, y, tw, th); c.save(); c.translate(2 * tw, 0); c.scale(-1, 1); c.drawImage(img, 0, y, tw, th); c.restore(); };
+    let [cv, c] = mk(W, H); b.sky = cv;
+    const k = Math.max(W / I.sky.width, H / I.sky.height);
+    c.drawImage(I.sky, (W - I.sky.width * k) / 2, 0, I.sky.width * k, I.sky.height * k);
+    for (const [key, img, hk] of [['far', I.far, 0.75], ['mid', I.mid, 0.55]]) { // výška vrstvy jako díl výšky obrazu
+      const th = H * hk, tw = th * img.width / img.height;
+      [cv, c] = mk(2 * tw, th); cv.tw = 2 * tw; cv.th = th; b[key] = cv;
+      mirror(c, img, tw, th, 0);
+    }
+    // země: horní okraj trávy obrázku = čára země (y = 0.35 v dlaždici), výška obrázku = VIEW.ground
+    const gh = VIEW.ground + 0.35, ih = VIEW.ground, iw = ih * I.ground.width / I.ground.height, kk = H / VIEW.h * 1.3;
+    [cv, c] = mk(2 * iw * kk, gh * kk); b.ground = cv; b.gt = 2 * iw; b.gh = gh;
+    c.scale(kk, kk);
+    mirror(c, I.ground, iw, ih, 0.35);
+  },
+
   // jehličnan: jednobarevná silueta ze dvou pater
   tree(c, x, y, h, col) {
     const w = h * 0.5;
@@ -145,9 +177,10 @@ const R = {
     const b = this.bg, gy = this.H - VIEW.ground * this.s; // čára země na obrazovce
     c.drawImage(b.sky, 0, 0, this.W, this.H);
     for (const [img, par] of [[b.far, 0.12], [b.mid, 0.4]]) {
-      let x = -((this.cam.x - VIEW.minX) * this.s * par) % b.tile;
-      if (x > 0) x -= b.tile;
-      for (; x < this.W; x += b.tile) c.drawImage(img, x, gy - this.H, b.tile, this.H);
+      const t = img.tw || b.tile, h = img.th || this.H;
+      let x = -((this.cam.x - VIEW.minX) * this.s * par) % t;
+      if (x > 0) x -= t;
+      for (; x < this.W; x += t) c.drawImage(img, x, gy - h, t, h);
     }
   },
 
@@ -199,10 +232,9 @@ const R = {
   // skála: nehybná plošina s travnatým vrškem
   rock(c, r) {
     const x = r[0] - r[2] / 2, y = r[1] - r[3] / 2, w = r[2], h = r[3];
-    c.fillStyle = '#8c8478'; c.strokeStyle = '#4a443c'; c.lineWidth = 0.07;
+    c.fillStyle = this.rockPat || '#8c8478'; c.strokeStyle = '#4a443c'; c.lineWidth = 0.07;
     c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h);
-    c.fillStyle = '#a39b8e'; c.fillRect(x + 0.06, y + h - 0.3, w - 0.12, 0.12);
-    c.fillStyle = '#62b04e'; c.strokeStyle = '#3f7d3a'; c.lineWidth = 0.05;
+    c.fillStyle = '#7cc142'; c.strokeStyle = '#4f8a2a'; c.lineWidth = 0.05;
     c.fillRect(x - 0.05, y + h - 0.14, w + 0.1, 0.2); c.strokeRect(x - 0.05, y + h - 0.14, w + 0.1, 0.2);
   },
 

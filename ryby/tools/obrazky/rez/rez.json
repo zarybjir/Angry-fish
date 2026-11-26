@@ -80,55 +80,79 @@
   272
  ],
  "fish_pstruh_0": [
-  586,
-  424
+  360,
+  260
  ],
  "fish_pstruh_1": [
-  586,
-  424
+  360,
+  260
  ],
  "fish_stika_0": [
-  612,
-  170
+  360,
+  100
  ],
  "fish_stika_1": [
-  616,
-  169
+  360,
+  99
  ],
  "fish_sumec_0": [
-  600,
-  302
- ],
- "fish_sumec_1": [
-  610,
-  302
- ],
- "fish_uhor_0": [
-  611,
-  356
- ],
- "fish_uhor_1": [
-  613,
-  356
- ],
- "fish_sardinky_0": [
-  571,
+  360,
   181
  ],
+ "fish_sumec_1": [
+  360,
+  178
+ ],
+ "fish_uhor_0": [
+  360,
+  210
+ ],
+ "fish_uhor_1": [
+  360,
+  209
+ ],
+ "fish_pelikan_0": [
+  360,
+  294
+ ],
+ "fish_pelikan_1": [
+  360,
+  215
+ ],
+ "fish_zizala_0": [
+  360,
+  148
+ ],
+ "fish_zizala_1": [
+  360,
+  152
+ ],
+ "fish_ledovka_0": [
+  360,
+  160
+ ],
+ "fish_ledovka_1": [
+  360,
+  155
+ ],
+ "fish_sardinky_0": [
+  360,
+  114
+ ],
  "fish_sardinky_1": [
-  571,
-  197
+  360,
+  124
  ],
  "fish_ctverzubec_0": [
-  381,
-  287
+  360,
+  271
  ],
  "fish_ctverzubec_1": [
-  379,
-  287
+  360,
+  273
  ],
  "fish_ctverzubec_big": [
-  421,
-  436
+  360,
+  373
  ]
 }

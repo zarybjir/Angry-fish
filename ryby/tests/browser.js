@@ -6,7 +6,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const { ROOT } = require('./lib.js');
 const OUT = path.join(__dirname, 'out');
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 
 const ok = (c, msg) => { if (!c) throw new Error(msg); };
 

@@ -28,10 +28,10 @@ const rez = fs.existsSync(path.join(REZ, 'rez.json')) ? JSON.parse(fs.readFileSy
 // přidá snímek do atlasu: šířka w (cm), levý okraj x0, horní okraj y0; box = nejmenší rámeček
 // [x0, y0, x1, y1], který musí obrázek pokrýt (kvůli testu rozměrů); fx = SVG filtr
 const img = (name, w, x0, y0, box, fx = '') => {
-  const [pw, ph] = rez[name], h = w * ph / pw, d = fs.readFileSync(path.join(REZ, name + '.png')).toString('base64');
+  const [pw, ph] = rez[name], h = w * ph / pw, d = fs.readFileSync(path.join(REZ, name + '.webp')).toString('base64');
   const f = fx && P`<filter id="f_${name}" color-interpolation-filters="sRGB"><feComponentTransfer>${fx}</feComponentTransfer></filter>`;
   add(name, Math.min(box[0], x0), Math.min(box[1], y0), Math.max(box[2], x0 + w), Math.max(box[3], y0 + h),
-    f + P`<image href="data:image/png;base64,${d}" x="${x0}" y="${y0}" width="${w}" height="${h}"${fx ? ` filter="url(#f_${name})"` : ''}/>`);
+    f + P`<image href="data:image/webp;base64,${d}" x="${x0}" y="${y0}" width="${w}" height="${h}"${fx ? ` filter="url(#f_${name})"` : ''}/>`);
 };
 // grizzly je ve zdrojovém obrázku stejně světlý jako medvěd: ztmavit
 const FX = { grizzly: '<feFuncR type="linear" slope=".7"/><feFuncG type="linear" slope=".64"/><feFuncB type="linear" slope=".62"/>' };
@@ -181,6 +181,10 @@ function pelican(frame) {
 }
 
 // ---------- bloky ----------
+// textury z tools/obrazky/rez/tex_<materiál>.jpg (vyrábí cut_gfx.js); bez nich se materiál kreslí vektorem
+const TEX = {}, TEXCM = 100; // strana dlaždice textury v centimetrech
+for (const m of Object.keys(MAT)) { const f = path.join(REZ, 'tex_' + m + '.jpg'); if (fs.existsSync(f)) TEX[m] = fs.readFileSync(f).toString('base64'); }
+const texDefs = Object.entries(TEX).map(([m, d]) => ['', '_v'].map(v => P`<pattern id="t_${m}${v}" patternUnits="userSpaceOnUse" width="${TEXCM}" height="${TEXCM}"${v ? ' patternTransform="rotate(90)"' : ''}><image href="data:image/jpeg;base64,${d}" width="${TEXCM}" height="${TEXCM}"/></pattern>`).join('')).join('');
 // st: 0 celý, 1 prasklý, 2 těsně před rozbitím
 let clipN = 0;
 function block(mat, shape, st) {
@@ -188,7 +192,11 @@ function block(mat, shape, st) {
   const rnd = mulberry32(hash(mat + shape)), id = 'k' + clipN++;
   const edge = { led: '#4f93b5', drevo: '#5e3a1a', kamen: '#454b50' }[mat];
   let s = P`<clipPath id="${id}"><rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" rx="4"/></clipPath><g clip-path="url(#${id})">`;
-  if (mat === 'led') {
+  if (TEX[mat]) { // malovaná textura (svislé bloky mají vlákna otočená podél délky) a zkosení hran
+    s += P`<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" fill="url(#t_${mat}${hor ? '' : '_v'})"/>`;
+    s += P`<path d="M${-hw},${-hh} h${w} l-6,6 h${-w + 12} v${h - 12} l-6,6Z" fill="#fff" opacity=".3"/>`;
+    s += P`<path d="M${hw},${hh} h${-w} l6,-6 h${w - 12} v${-h + 12} l6,-6Z" fill="#000" opacity=".2"/>`;
+  } else if (mat === 'led') {
     s += P`<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" fill="#bfe6f5"/>`;
     s += P`<rect x="${-hw + 5}" y="${-hh + 5}" width="${w - 10}" height="${h - 10}" rx="3" fill="#dcf3fb"/>`;
     for (let i = 0; i < Math.max(1, L / 90 | 0); i++) { // šikmé odlesky
@@ -235,6 +243,7 @@ for (const t of Object.keys(BEARS)) for (const e of ['klid', 'mrk', 'lek', 'zasa
 for (const t of Object.keys(FISH)) { fish(t, 0); fish(t, 1); }
 fish('ctverzubec', 0, true);
 for (const m of Object.keys(MAT)) for (const sh of Object.keys(SHAPE)) for (let st = 0; st < 3; st++) block(m, sh, st);
+if (TEX.kamen) add('tex_kamen', -TEXCM / 2, -TEXCM / 2, TEXCM / 2, TEXCM / 2, P`<rect x="${-TEXCM / 2}" y="${-TEXCM / 2}" width="${TEXCM}" height="${TEXCM}" fill="url(#t_kamen)"/>`); // dlaždice pro skály (render.js)
 
 // police: seřadit podle výšky a skládat do řad
 const MAXW = 1500;
@@ -249,7 +258,7 @@ for (const sp of sprites.sort((a, b) => b.h - a.h)) {
 }
 const H = y + rowH;
 fs.writeFileSync(path.join(ROOT, 'gfx/atlas.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${n(W)}" height="${n(H)}" viewBox="0 0 ${n(W)} ${n(H)}">\n${body}</svg>\n`);
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${n(W)}" height="${n(H)}" viewBox="0 0 ${n(W)} ${n(H)}">\n<defs>${texDefs}</defs>\n${body}</svg>\n`);
 fs.writeFileSync(path.join(ROOT, 'js/atlas.js'),
   `'use strict';\n// Generováno nástrojem tools/gen_gfx.js – neupravuj ručně.\n// Obrázek v gfx/atlas.svg: [x, y, šířka, výška, počátek x, počátek y] v centimetrech.\nconst ATLAS = {\n  w: ${n(W)}, h: ${n(H)},\n  s: {\n${Object.keys(out).sort().map(k => `    ${k}: [${out[k].join(', ')}],`).join('\n')}\n  },\n};\n`);
 // ikona aplikace: medvěd a pstruh na modrém podkladu (rastruje ji tools/gen_icon.js)

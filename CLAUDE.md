@@ -125,6 +125,10 @@ ještě neexistuje, založ ho podle tohoto rozdělení a nedávej jeho obsah jin
   při selhání testů APK nevznikne). Podpis: secrets `RYBY_KEYSTORE_B64`, `RYBY_KEYSTORE_PASSWORD`,
   `RYBY_KEY_ALIAS`, `RYBY_KEY_PASSWORD`; bez nich vzniká debug APK. Tag `v*` vytvoří Release s APK.
   Android SDK v cloudovém prostředí není, sestavení se ověřuje jen přes GitHub Actions.
+- `tools/obrazky/` – malované zdrojové obrázky (generované mimo repo podle `PROMPTY.md`) a jejich
+  rozřezané snímky v `rez/`. `node ryby/tools/cut_gfx.js` (Playwright) odstraní purpurové pozadí,
+  rozřeže postavy, zmenší textury bloků a vyrobí vrstvy pozadí `gfx/bg_*`; pak pusť `gen_gfx.js`,
+  který snímky a textury vloží do atlasu. Kde snímek chybí, kreslí `gen_gfx.js` vektor.
 - `tools/gen_icon.js` – z `gfx/icon.svg` (kreslí ho `gen_gfx.js`) vyrobí ikony aplikace.
 
 Souřadnice: x doprava, y **nahoru**, jednotky **metry** (ryba ≈ 0,5 m, medvěd ≈ 1,5 m). Engine je
@@ -147,7 +151,9 @@ laděný na tělesa 0,1–10 m, proto se nepočítá v pixelech; na obrazovku p�
 
 - Kreslený styl: silné tmavé obrysy, plné barvy, jednoduché stínování, velké oči. Postavy musí být
   čitelné i na malém telefonu – silueta ryby a medvěda se nesmí plést s bloky.
-- Postavy a bloky jsou vektorové (SVG) v jednom atlasu v `gfx/`; při startu se atlas i pozadí
+- Postavy jsou malované obrázky (WebP) a bloky malované textury, obojí vložené v jednom SVG atlasu
+  v `gfx/`; pozadí jsou čtyři obrázky `gfx/bg_*` (obloha, hory, les, zem), které se opakují se
+  zrcadlením. Bez nich se pozadí kreslí kódem. Při startu se atlas i pozadí
   předkreslí do offscreen canvasů v rozlišení displeje. V herní smyčce jen `drawImage`, žádné
   parsování ani tvorba gradientů za snímek.
 - Každý blok má 3 stavy poškození (celý, prasklý, těsně před rozbitím), medvěd 5 výrazů
@@ -217,7 +223,7 @@ Hotovo je všech šest kroků z Pořadí prací (21 úrovní prvního prostřed�
 - **Aktualizace aplikace** nejsou vyřešené: v repu nejsou podpisové secrets, vzniká debug APK.
   Zamýšlená cesta je podepsané vydání přes tag `v*` a Obtainium; kontrola nové verze přímo ve hře
   zatím není a rozhodnutí o ní je na uživateli.
-- **Známé drobnosti:** při pěti rybách je poslední ryba ve frontě částečně mimo obraz; stromy a hory
+- **Známé drobnosti:** pstruh má oba snímky ocasu stejné; při pěti rybách je poslední ryba ve frontě částečně mimo obraz; stromy a hory
   se při oddálení nezmenšují; úroveň Hradba (`sumec-2`) jde vyhrát jedním výstřelem.
 - **Další obsah podle návrhu:** prostředí zamrzlé jezero a horský vodopád.
 - Hra vznikla v repu Zenista (větev `ccr-e16e096d-2ifkne`), tam je i historie jednotlivých kroků.
