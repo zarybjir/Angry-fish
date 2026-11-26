@@ -228,7 +228,8 @@ const R = {
     for (let i = onSling ? 1 : 0, x = SLING.x - 0.3; i < q.length; i++) {
       const f = FISH[q[i]], hop = Math.max(0, Math.sin(this.time * 5 + i * 1.7)) * 0.16;
       x -= f.r * f.lx + 0.14; // rozestup podle délky ryby
-      this.fish(c, q[i], x, f.r * f.ly + 0.03 + hop, 0, 1, hop > 0.02 ? 1 : 0);
+      const a = ATLAS.s['fish_' + q[i] + '_0']; // spodní okraj obrázku (bez okraje 6 cm) stojí na zemi
+      this.fish(c, q[i], x, Math.max(f.r * f.ly, (a[3] - a[5] - 6) / 100) + 0.03 + hop, 0, 1, hop > 0.02 ? 1 : 0);
       x -= f.r * (f.lx + 0.62);
     }
     c.strokeStyle = '#f4f4f4'; c.lineWidth = 0.035;

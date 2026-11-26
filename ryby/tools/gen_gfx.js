@@ -99,7 +99,7 @@ function fish(type, frame, big) {
   const f = FISH[type], r = (big ? f.ab.r : f.r) * 100, lx = big ? r : r * f.lx, ly = big ? r : r * f.ly;
   // obrázek: hlava na přední hraně těla, ocas za ním, svisle na střed; nafouknutý na střed i vodorovně
   const nm = 'fish_' + type + '_' + (big ? 'big' : frame);
-  if (rez[nm]) { const w = big ? 2.6 * r : 2 * lx + 0.62 * r, h = w * rez[nm][1] / rez[nm][0]; return img(nm, w, big ? -w / 2 : lx * 1.04 - w, -h / 2, [0, 0, 0, 0]); }
+  if (rez[nm]) { const w = big ? 2.8 * r : 2 * lx + 0.62 * r, h = w * rez[nm][1] / rez[nm][0]; return img(nm, w, big ? -w / 2 : lx * 1.04 - w, -h / 2, [0, 0, 0, 0]); }
   const col = f.col, edge = f.edge, fin = shade(col, -0.22), w = (frame ? 1 : -1) * 0.16 * r, rnd = mulberry32(hash(type));
   const st = `stroke="${edge}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
   const tx = -lx - 0.62 * r;

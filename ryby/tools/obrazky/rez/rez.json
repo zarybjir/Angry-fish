@@ -87,6 +87,30 @@
   586,
   424
  ],
+ "fish_stika_0": [
+  612,
+  170
+ ],
+ "fish_stika_1": [
+  616,
+  169
+ ],
+ "fish_sumec_0": [
+  600,
+  302
+ ],
+ "fish_sumec_1": [
+  610,
+  302
+ ],
+ "fish_uhor_0": [
+  611,
+  356
+ ],
+ "fish_uhor_1": [
+  613,
+  356
+ ],
  "fish_sardinky_0": [
   571,
   181
@@ -94,5 +118,17 @@
  "fish_sardinky_1": [
   571,
   197
+ ],
+ "fish_ctverzubec_0": [
+  381,
+  287
+ ],
+ "fish_ctverzubec_1": [
+  379,
+  287
+ ],
+ "fish_ctverzubec_big": [
+  421,
+  436
  ]
 }
