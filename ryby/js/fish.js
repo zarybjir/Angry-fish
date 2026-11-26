@@ -61,26 +61,15 @@ const ABILITY = {
   },
 };
 
-// ---------- řízení za letu (bez klepnutí) ----------
-// Volá se každý krok letu před prvním nárazem.
-const FLY = {
-  // kandiru: když volnou cestou (i úzkou mezerou) vidí blízkého medvěda před sebou, stočí se k němu
-  kandiru(g, f) {
-    const a = FISH.kandiru.seek, sp = Math.hypot(f.vx, f.vy);
-    let best = null, bd = a.rad;
-    for (const e of g.P.ents) {
-      if (e.kind !== 'bear' || e.dead) continue;
-      const dx = e.x - f.x, dy = e.y - f.y, d = Math.hypot(dx, dy);
-      if (d < bd && dx * f.vx + dy * f.vy > 0) { best = e; bd = d; }
-    }
-    if (!best) return;
-    // k medvědovi zatáčí vždy trochu (najde okolí mezery), naplno až když ho mezerou vidí
-    const tr = physClear(g.P, f, best) ? a.turn : a.turn * a.weak;
-    const vx = f.vx + ((best.x - f.x) / bd * sp - f.vx) * tr, vy = f.vy + ((best.y - f.y) / bd * sp - f.vy) * tr;
-    const k = sp / (Math.hypot(vx, vy) || 1);
-    f.vx = vx * k; f.vy = vy * k;
-    f.body.setLinearVelocity({ x: f.vx, y: f.vy });
-    if (!f.lock) { f.lock = true; g.ev.push({ k: 'ab', m: f.type, x: f.x, y: f.y }); }
+// ---------- účinek prvního nárazu (bez klepnutí) ----------
+const HIT = {
+  // ledovka: zmrazí okolní bloky; zkřehnou až po skončení výstřelu (Game.endShot), takže je rozbije
+  // až další ryba, ne tatáž rána
+  ledovka(g, f) {
+    const a = FISH.ledovka.frost;
+    for (const e of g.P.ents)
+      if (e.kind === 'block' && !e.frozen && Math.hypot(e.x - f.x, e.y - f.y) < a.rad) e.frozen = a.k;
+    g.ev.push({ k: 'ab', m: f.type, x: f.x, y: f.y, r: a.rad });
   },
 };
 

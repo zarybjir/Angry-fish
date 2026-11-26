@@ -256,6 +256,12 @@ const R = {
     const d = e.hp / e.max, st = d < 0.34 ? 2 : d < 0.67 ? 1 : 0; // 3 stavy poškození
     if (e._st !== st) { e._st = st; e._n = 'blk_' + e.type + '_' + e.shape + '_' + st; }
     this.spr(c, e._n, x, y, a, 1, 1);
+    if (e.frozen) { // zmrzlý blok: ledový nádech a jinovatka na hraně
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.fillStyle = 'rgba(200,238,255,.5)'; c.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
+      c.fillStyle = 'rgba(255,255,255,.8)'; c.fillRect(-e.w / 2, e.h / 2 - 0.06, e.w, 0.06);
+      c.restore();
+    }
   },
 
   // výrazy: zásah (krátce po nárazu), leknutí (ryba letí blízko), smích po výstřelu vedle, mrknutí, klid
@@ -328,6 +334,7 @@ const R = {
         for (let i = 0; i < e.to.length; i += 2) this.bolt(e.x, e.y, e.to[i], e.to[i + 1]);
       } else this.puff(e.x, e.y, e.m === 'stika' ? 7 : 4, 0.3, '#fff');
       if (e.m === 'zizala') this.snap = 1; // prut cukne, jak vlasec přitáhne
+      if (e.m === 'ledovka') { this.ring(e.x, e.y, e.r, '#d8f4ff'); this.puff(e.x, e.y, 10, 0.5, '#e8f8ff'); }
     }
     else if (e.k === 'win') // body za nevystřelené ryby nad frontou
       for (let i = 0; i < e.n; i++) this.text(SLING.x - 1 - i * 0.8, 1.1 + (i & 1) * 0.6, '+' + SCORE.fish, 0.5, '#ffe27a').wait = 0.3 + i * 0.25;

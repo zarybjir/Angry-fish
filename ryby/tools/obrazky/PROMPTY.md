@@ -60,12 +60,6 @@ Match the art style, outline and shading of the attached image exactly. A sprite
 Match the art style, outline and shading of the attached image exactly. A sprite sheet of the same cartoon pufferfish character in 3 frames side by side, not touching, seen exactly from the side, facing right. A small round pufferfish with a golden yellow body, a cream belly, short spines and a tiny beak-like mouth, one big expressive eye. Frame 1: normal, tail bent slightly up. Frame 2: identical, tail bent slightly down. Frame 3: fully inflated into a big round spiky ball about twice the size, long spines sticking out all around, surprised eyes. Polished premium mobile game art. Hand-painted 2D cartoon illustration with a thick dark brown outline, smooth soft shading, a gentle highlight on top and a subtle rim light, rich saturated but not neon colors, simple readable shapes, charming and funny, no gore. Original character design. Solid flat pure magenta background (#FF00FF), completely uniform, no gradient, no shadow on the background, no glow around the characters, no ground, no text, no watermark. 16:9 image.
 ```
 
-## kandiru
-
-```
-Match the art style, outline and shading of the attached image exactly. A sprite sheet of the same cartoon fish character in 2 frames side by side, not touching, seen exactly from the side, facing right. Both frames are identical except the tail fin: in frame 1 the tail is bent slightly up, in frame 2 slightly down. A tiny very slim catfish shaped like a little needle, pale sandy-beige slightly translucent body, a small pointed head, tiny fins, a cheeky sly grin. One big expressive eye with a determined look. Polished premium mobile game art. Hand-painted 2D cartoon illustration with a thick dark brown outline, smooth soft shading, a gentle highlight on top and a subtle rim light, rich saturated but not neon colors, simple readable shapes, charming and funny, no gore. Original character design. Solid flat pure magenta background (#FF00FF), completely uniform, no gradient, no shadow on the background, no glow around the characters, no ground, no text, no watermark. 16:9 image.
-```
-
 ## pelikan
 
 ```
@@ -76,6 +70,12 @@ Match the art style, outline and shading of the attached image exactly. A sprite
 
 ```
 Match the art style, outline and shading of the attached image exactly. A sprite sheet of the same cartoon earthworm character in 2 frames side by side, not touching, seen exactly from the side, stretched out horizontally with the head on the right. Both frames are identical except the body curve: in frame 1 the body waves gently up in the middle, in frame 2 gently down. A plump pinkish-red earthworm with soft ring segments and a lighter band (clitellum) near the front, one big expressive eye and a cheerful determined smile, no hook, no fishing line. Polished premium mobile game art. Hand-painted 2D cartoon illustration with a thick dark brown outline, smooth soft shading, a gentle highlight on top and a subtle rim light, rich saturated but not neon colors, simple readable shapes, charming and funny, no gore. Original character design. Solid flat pure magenta background (#FF00FF), completely uniform, no gradient, no shadow on the background, no glow around the characters, no ground, no text, no watermark. 16:9 image.
+```
+
+## ledovka
+
+```
+Match the art style, outline and shading of the attached image exactly. A sprite sheet of the same cartoon fish character in 2 frames side by side, not touching, seen exactly from the side, facing right. Both frames are identical except the tail fin: in frame 1 the tail is bent slightly up, in frame 2 slightly down. An Antarctic icefish: an elongated pale icy-blue, almost translucent body with a long flat crocodile-like snout, large fan-shaped fins, a few tiny frost crystals sparkling on its back. One big expressive eye with a cool determined look. Polished premium mobile game art. Hand-painted 2D cartoon illustration with a thick dark brown outline, smooth soft shading, a gentle highlight on top and a subtle rim light, rich saturated but not neon colors, simple readable shapes, charming and funny, no gore. Original character design. Solid flat pure magenta background (#FF00FF), completely uniform, no gradient, no shadow on the background, no glow around the characters, no ground, no text, no watermark. 16:9 image.
 ```
 
 ## led

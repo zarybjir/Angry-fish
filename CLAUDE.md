@@ -48,9 +48,9 @@ Každou změnu poměřuj těmito body. Když je funkce nepodporuje, nejspíš do
 | Čtverzubec | malý, lehký | nafoukne se a odhodí okolí | shluky bloků, kámen |
 | Sumec | velmi těžký | žádná, bourá vahou | kámen |
 | Úhoř | střední | elektrický výboj omráčí medvědy v okolí | medvědi za překážkou |
-| Kandiru | velmi malá, navádí se (`seek`) | žádná; sama zatáčí k medvědovi, kterého vidí mezerou | medvědi za úzkou mezerou |
 | Pelikán | lehký, plachtí (`grav`) | shodí z vaku tři ryby pod sebe | střechy, cíle kryté zepředu |
 | Žížala | lehká, na vlasci (`line`) | vlasec ji přitáhne zpět, spadne blíž | cíle hned za vysokou překážkou |
+| Ledovka | střední | žádná; při nárazu zmrazí bloky v okolí, zmrzlé jdou snadno rozbít | kámen, pevné stavby |
 
 Medvědi: medvídě (padne po slabém nárazu), medvěd (střední výdrž), medvěd s přilbou z kotlíku
 (vydrží víc), grizzly (velký, těžký, jako závěr prostředí).
@@ -93,7 +93,7 @@ ještě neexistuje, založ ho podle tohoto rozdělení a nedávej jeho obsah jin
 - `js/physics.js` – obal nad enginem: vytvoření světa z úrovně, pevný krok, kontakty → poškození
   (podle impulzu nárazu a `MAT`), rozbití bloku, zjištění „svět se uklidnil“.
 - `js/fish.js` – chování ryb za letu a jejich schopnosti (jedna funkce na typ): `ABILITY` na klepnutí,
-  `FLY` samo každý krok letu (navádění kandiru).
+  `HIT` samo při prvním nárazu (mráz ledovky).
 - `js/game.js` – `class Game`: stav úrovně (`míření → let → doznívání → další ryba / výhra / prohra`),
   fronta ryb, bodování, hvězdy. Nezná canvas ani DOM, aby šla testovat v Node.
 - `js/save.js` – `Save`: uložený postup (hvězdy a nejlepší skóre podle id úrovně), odemykání úrovní.
@@ -210,7 +210,7 @@ Android obal načítá hru ze stálého https originu (`WebViewAssetLoader`), ab
 
 ## Stav a otevřené body
 
-Hotovo je všech šest kroků z Pořadí prací (22 úrovní prvního prostředí, Android obal). Co zbývá:
+Hotovo je všech šest kroků z Pořadí prací (21 úrovní prvního prostředí, Android obal). Co zbývá:
 
 - **Neověřeno na zařízení:** zvuky nikdo neposlouchal, gamepad a gesto dvěma prsty nikdo nezkoušel,
   plynulost na telefonu se neměřila. Obtížnost úrovní je odhadnutá jen nástrojem `solve.js`.

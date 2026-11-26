@@ -8,6 +8,7 @@ function physWorld(lvl) {
   const gr = P.world.createBody();
   gr.createFixture({ shape: new planck.Box(100, 2, { x: 0, y: -2 }, 0), friction: 0.9 });
   P.world.on('post-solve', (c, imp) => physHit(P, c, imp));
+  P.world.on('pre-solve', c => physShatter(P, c));
   for (const r of lvl.rocks || []) // skály: nehybné plošiny [x, y, šířka, výška], x, y je střed
     P.world.createBody().createFixture({ shape: new planck.Box(r[2] / 2, r[3] / 2, { x: r[0], y: r[1] }, 0), friction: 0.9 });
   for (const b of lvl.blocks) physBlock(P, b[0], b[1], b[2], b[3], b[4] || 0);
@@ -77,6 +78,15 @@ function physBlast(P, src, rad, imp, dmg) {
 }
 
 // ---------- náraz → poškození ----------
+// zkřehlý (zmrzlý) blok se pod rybou roztříští a ryba letí dál
+function physShatter(P, c) {
+  const a = c.getFixtureA().getBody().getUserData(), b = c.getFixtureB().getBody().getUserData();
+  const o = a && a.kind === 'fish' ? b : b && b.kind === 'fish' ? a : null;
+  if (!P.dmg || !o || o.kind !== 'block' || !o.brittle) return;
+  c.setEnabled(false);
+  if (!o.dead) { o.dead = true; P.kill.push(o); }
+}
+
 function physHit(P, c, imp) {
   const ea = c.getFixtureA().getBody().getUserData(), eb = c.getFixtureB().getBody().getUserData();
   if (ea && ea.kind === 'fish') ea.hit = true;
@@ -96,7 +106,7 @@ function physHit(P, c, imp) {
 
 function physDamage(P, e, by, d) {
   if (!e || e.dead || e.kind === 'fish') return;
-  if (by && by.kind === 'fish') d *= FISH[by.type].dmg[e.kind === 'bear' ? 'bear' : e.type] || 1;
+  if (by && by.kind === 'fish') d *= FISH[by.type].dmg[e.kind === 'bear' ? 'bear' : e.brittle ? 'led' : e.type] || 1; // zmrzlý blok jako led
   e.hp -= d;
   if (e.hp <= 0) { e.dead = true; P.kill.push(e); }
 }
@@ -123,21 +133,6 @@ function physStep(P) {
   for (const e of out) P.world.destroyBody(e.body);
   P.ents = P.ents.filter(e => !e.dead);
   return out;
-}
-
-// vede od a k b volná cesta široká jako těleso a? (tři paprsky: střed a oba okraje)
-function physClear(P, a, b) {
-  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, nx = -dy / d * a.r, ny = dx / d * a.r;
-  for (const s of [0, 1, -1]) {
-    let hit = false;
-    P.world.rayCast({ x: a.x + nx * s, y: a.y + ny * s }, { x: b.x + nx * s, y: b.y + ny * s }, fx => {
-      const u = fx.getBody().getUserData();
-      if (u === a || u === b) return -1;
-      hit = true; return 0;
-    });
-    if (hit) return false;
-  }
-  return true;
 }
 
 function physRemove(P, e) {

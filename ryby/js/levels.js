@@ -307,16 +307,6 @@ const LEVELS = [
     sol: [[26.5, 0.86], [39, 0.82, 107], [31, 0.62, 58]],
   },
   {
-    // jeskyně ve skále: dovnitř vede jen nízký tunel u země, kterým projde jen kandiru
-    id: 'kandiru-1', name: 'Tunel', w: 20,
-    fish: ['kandiru', 'kandiru', 'pstruh'],
-    rocks: [[13.75, 1.75, 1.5, 2.5], [15.5, 2.6, 2, 0.8], [17.25, 1.5, 1.5, 3]],
-    blocks: [],
-    bears: [['medvide', 15.5, 0.4]],
-    stars: [11500, 21500],
-    sol: [[12.5, 0.76]],
-  },
-  {
     // dvě boudy s kamennými stěnami: zepředu odolají, ledovou střechu prorazí ryby shozené pelikánem
     id: 'pelikan-1', name: 'Přelet', w: 20,
     fish: ['pelikan', 'pstruh', 'pstruh'],
@@ -329,18 +319,6 @@ const LEVELS = [
     sol: [[10, 1, 56]],
   },
   {
-    // jeskyně ve skále se střešním komínem: pstruh se do něj nevejde, kandiru ho najde sama
-    id: 'kandiru-2', name: 'Komín', w: 19.5,
-    fish: ['kandiru', 'kandiru', 'kandiru'],
-    rocks: [[13.3, 1.5, 1.4, 3], [16.7, 1.5, 1.4, 3], [14.375, 2.8, 0.75, 0.4], [15.625, 2.8, 0.75, 0.4]],
-    blocks: [
-      ['led', 'kostka', 13.3, 3.4], ['led', 'kostka', 16.7, 3.4],
-    ],
-    bears: [['medved', 15, 0.55]],
-    stars: [13500, 23500],
-    sol: [[57, 0.82]],
-  },
-  {
     // medvídě v úzké průrvě hned za vysokou skálou: přímo shora se tam dostane žížala přitažená vlascem
     id: 'zizala-1', name: 'Průrva', w: 17,
     fish: ['zizala', 'zizala', 'pstruh'],
@@ -349,5 +327,17 @@ const LEVELS = [
     bears: [['medvide', 13.1, 0.4]],
     stars: [11500, 21500],
     sol: [[38, 0.82, 60]],
+  },
+  {
+    // jeskyně ucpaná kamennými kvádry: pstruh se od nich odrazí, zmrzlé ledovkou roztříští a proletí
+    id: 'ledovka-1', name: 'Mráz', w: 19,
+    fish: ['ledovka', 'pstruh', 'pstruh'],
+    rocks: [[13.75, 2.3, 1.5, 1.4], [15.75, 2.6, 2.5, 0.8], [17.75, 1.5, 1.5, 3], [14.6, 1.45, 0.2, 0.3]],
+    blocks: [
+      ['kamen', 'kostka', 14.1, 0.4], ['kamen', 'kostka', 14.1, 1.2],
+    ],
+    bears: [['medvide', 15.75, 0.4]],
+    stars: [3000, 13000],
+    sol: [[15, 0.88], [7, 0.86]],
   },
 ];

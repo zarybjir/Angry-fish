@@ -63,11 +63,9 @@ const FISH = {
   // výboj zasáhne medvědy v dosahu i přes překážku; na okraji dosahu má poloviční sílu
   uhor:       { r: 0.24, dens: 5, rest: 0.2, fric: 0.4, dmg: { led: 0.8, drevo: 0.8, kamen: 0.4, bear: 1 },
                 ab: { rad: 4, dmg: 18 }, lx: 2.3, ly: 0.5, col: '#d9c23a', belly: '#f6efb5', edge: '#5e5210' },
-  // velmi malá, bez klepnutí: proklouzne mezerami, kam se jiná ryba nevejde; bloky skoro nepoškodí.
-  // seek: za letu zatáčí k nejbližšímu medvědovi před sebou do vzdálenosti rad; turn = jak rychle
-  // (podíl za krok), když ho vidí volnou cestou širokou jako ona (i mezerou), jinak jen turn × weak
-  kandiru:    { r: 0.12, dens: 14, rest: 0.2, fric: 0.4, seek: { rad: 6, turn: 0.3, weak: 0.4 }, dmg: { led: 0.6, drevo: 0.3, kamen: 0.2, bear: 2 },
-                lx: 1.7, ly: 0.6, col: '#c9b48a', belly: '#efe4c8', edge: '#4a3b22' },
+  // ledovka: při prvním nárazu zmrazí bloky do vzdálenosti rad; zmrzlému bloku zbude nejvýš k jeho výdrže
+  ledovka:    { r: 0.27, dens: 6, rest: 0.15, fric: 0.4, frost: { rad: 2.5, k: 0.12 }, dmg: { led: 1, drevo: 1, kamen: 0.6, bear: 1 },
+                lx: 1.5, ly: 0.75, col: '#a9d8ea', belly: '#eef8fb', edge: '#2f5b6e' },
   // pelikán: plachtí (grav = násobek gravitace), po prvním nárazu přistane (land = tlumení pohybu),
   // na klepnutí shodí z vaku n ryb typu fish s rozestupem gap
   pelikan:    { r: 0.36, dens: 3, rest: 0.05, fric: 0.9, grav: 0.35, land: 2.5, dmg: { led: 1, drevo: 0.8, kamen: 0.5, bear: 1 },

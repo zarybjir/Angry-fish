@@ -100,16 +100,17 @@ class Game {
       const pts = e.kind === 'block' ? MAT[e.type].pts : BEARS[e.type].pts;
       this.score += pts;
       if (e.kind === 'bear') this.bears--;
-      this.ev.push({ k: e.kind === 'block' ? 'break' : 'bear', m: e.type, x: e.x, y: e.y, a: e.a, w: e.w || e.r * 2, h: e.h || e.r * 2, pts });
+      this.ev.push({ k: e.kind === 'block' ? 'break' : 'bear', m: e.brittle ? 'led' : e.type, // zmrzlý blok se tříští jako led
+         x: e.x, y: e.y, a: e.a, w: e.w || e.r * 2, h: e.h || e.r * 2, pts });
     }
     const f = this.fish;
     if (this.state === 'fly' || this.state === 'settle') {
       this.t++;
       if (this.state === 'fly') {
-        if (!f.hit && !f.dead && FLY[f.type]) FLY[f.type](this, f);
         if (this.t % 3 === 0 && !f.dead) this.trail.push(f.x, f.y);
         if (f.hit || f.dead) { // první náraz: ryby se přestanou kutálet a brzy zmizí
           this.state = 'settle'; this.hitT = this.t;
+          if (f.hit && HIT[f.type]) HIT[f.type](this, f);
           for (const e of [f, ...this.extra]) if (!e.dead) { e.body.setAngularDamping(PH.fishDamp); e.body.setGravityScale(1); e.body.setLinearDamping(FISH[e.type].land || 0); } // pelikán přistane
         }
       } else if (f && this.t - this.hitT >= PH.fishT) this.dropFish();
@@ -127,6 +128,7 @@ class Game {
 
   endShot() {
     this.dropFish();
+    for (const e of this.P.ents) if (e.frozen && !e.brittle) { e.brittle = true; e.hp = Math.min(e.hp, e.max * e.frozen); } // zmrzlé bloky zkřehnou
     this.miss = this.score === this.s0;
     this.last = this.trail;
     this.trail = [];

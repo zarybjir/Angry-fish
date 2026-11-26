@@ -9,8 +9,8 @@ nevystřelené ryby), výběr úrovně a ukládání postupu v zařízení.
 
 Ryby: **pstruh** (bez schopnosti), **sardinky** (rozdělí se na hejno tří), **štika** (prudce zrychlí),
 **čtverzubec** (nafoukne se a odhodí okolí), **sumec** (těžký, bourá vahou), **úhoř** (výboj zasáhne
-medvědy i za překážkou), **kandiru** (velmi malá, proklouzne mezerami, kam se jiná ryba nevejde; za letu sama zatáčí k blízkému medvědovi, nejvíc když ho vidí mezerou), **pelikán** (plachtí
-nad mapou a na klepnutí shodí tři ryby), **žížala** (zůstává na vlasci; klepnutí ji přitáhne zpět, takže spadne blíž). Schopnost se spouští klepnutím za letu, před prvním nárazem. Po nárazu další klepnutí přeskočí doznívání a na prut hned přijde další ryba (výsledek je stejný jako při čekání; v hlavní nabídce jde vypnout).
+medvědy i za překážkou), **pelikán** (plachtí
+nad mapou a na klepnutí shodí tři ryby), **žížala** (zůstává na vlasci; klepnutí ji přitáhne zpět, takže spadne blíž), **ledovka** (při nárazu zmrazí okolní bloky; zmrzlé pak snadno rozbije i další ryba). Schopnost se spouští klepnutím za letu, před prvním nárazem. Po nárazu další klepnutí přeskočí doznívání a na prut hned přijde další ryba (výsledek je stejný jako při čekání; v hlavní nabídce jde vypnout).
 Medvědi: medvídě, medvěd, medvěd s přilbou z kotlíku a grizzly. Nárazy doprovází úlomky, otřes kamery, vyskakující body a zvuky;
 medvědi se lekají letící ryby a po výstřelu vedle se smějí.
 

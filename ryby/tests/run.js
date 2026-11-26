@@ -268,20 +268,6 @@ test('přeskočení: doznívání doběhne hned a výsledek je stejný jako při
   ok(hits() === h0, 'při přeskočení přibyly drobné nárazy');
 });
 
-test('kandiru: proklouzne nízkým tunelem, kudy pstruh neprojde', () => {
-  const lvl = LEVELS.find(l => l.id === 'kandiru-1'), s = lvl.sol[0];
-  ok(play(lvl, [s]).state === 'won', 'kandiru tunelem neprošla');
-  ok(play({ ...lvl, fish: ['pstruh'] }, [s]).bears === lvl.bears.length, 'pstruh tunelem prošel');
-});
-
-test('kandiru: sama se stočí do komína k medvědovi, bez navádění stejný výstřel mine', () => {
-  const lvl = LEVELS.find(l => l.id === 'kandiru-2'), s = lvl.sol[0], seek = FISH.kandiru.seek;
-  ok(play(lvl, [s]).state === 'won', 'kandiru komín nenašla');
-  FISH.kandiru.seek = { ...seek, rad: 0 };
-  try { ok(play(lvl, [s]).bears === 1, 'výstřel vyhrál i bez navádění'); } finally { FISH.kandiru.seek = seek; }
-  ok(play({ ...lvl, fish: ['pstruh'] }, [s]).bears === 1, 'pstruh komínem prošel');
-});
-
 test('pelikán: plachtí dál než pstruh, shodí ryby pod sebe a po dopadu nedojíždí', () => {
   const dist = f => { const g = lab(f, [], [['medved', 29, 0.55]]); g.shoot(20, 1); while (g.state === 'fly') g.step(); return g.fish.x; };
   ok(dist('pelikan') > dist('pstruh') * 1.3, 'pelikán neplachtí');
@@ -299,6 +285,20 @@ test('žížala: vlasec ji přitáhne zpět, spadne blíž a do průrvy, kam pst
   ok(land(30) < land(-1) - 3, 'přitažená žížala nedopadla blíž');
   const lvl = LEVELS.find(l => l.id === 'zizala-1'), s = lvl.sol[0];
   ok(play(lvl, [s]).state === 'won' && play(lvl, [s.slice(0, 2)]).bears === 1, 'bez přitažení má výstřel minout');
+});
+
+test('ledovka: zmrazí bloky v dosahu, zkřehnou po výstřelu a další ryba je roztříští a proletí', () => {
+  const a = FISH.ledovka.frost, g = lab('ledovka', [['kamen', 'kostka', 9, 0.4], ['kamen', 'kostka', 18, 0.4]], [['medved', 25, 0.55]]);
+  g.shoot(4, 0.8);
+  while (g.state === 'fly') g.step();
+  const [near, far] = g.P.ents.filter(e => e.kind === 'block');
+  ok(near.frozen && !far.frozen && !near.brittle, 'zmrazit se má jen blízký blok a zkřehnout až po výstřelu');
+  while (g.state === 'settle') g.step();
+  ok(near.brittle && near.hp <= near.max * a.k + 1e-9 && !far.brittle, 'po výstřelu má zmrzlý blok zkřehnout');
+  const lvl = LEVELS.find(l => l.id === 'ledovka-1');
+  ok(play(lvl, lvl.sol).state === 'won', 'řešení s ledovkou nevyhrálo');
+  const rad = a.rad; a.rad = 0;
+  try { ok(play(lvl, lvl.sol).state !== 'won', 'stejné výstřely vyhrály i bez mrazu'); } finally { a.rad = rad; }
 });
 
 test('medvědi: výdrž roste od medvíděte po grizzlyho', () => {
