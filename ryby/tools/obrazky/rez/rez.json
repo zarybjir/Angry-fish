@@ -1,4 +1,24 @@
 {
+ "bear_medvide_klid": [
+  260,
+  268
+ ],
+ "bear_medvide_mrk": [
+  260,
+  268
+ ],
+ "bear_medvide_lek": [
+  261,
+  268
+ ],
+ "bear_medvide_zasah": [
+  260,
+  268
+ ],
+ "bear_medvide_smich": [
+  260,
+  268
+ ],
  "bear_medved_klid": [
   253,
   236
@@ -18,5 +38,61 @@
  "bear_medved_smich": [
   254,
   236
+ ],
+ "bear_kotlik_klid": [
+  252,
+  387
+ ],
+ "bear_kotlik_mrk": [
+  252,
+  387
+ ],
+ "bear_kotlik_lek": [
+  252,
+  387
+ ],
+ "bear_kotlik_zasah": [
+  252,
+  388
+ ],
+ "bear_kotlik_smich": [
+  253,
+  387
+ ],
+ "bear_grizzly_klid": [
+  258,
+  272
+ ],
+ "bear_grizzly_mrk": [
+  259,
+  272
+ ],
+ "bear_grizzly_lek": [
+  258,
+  272
+ ],
+ "bear_grizzly_zasah": [
+  258,
+  272
+ ],
+ "bear_grizzly_smich": [
+  258,
+  272
+ ],
+ "fish_pstruh_0": [
+  586,
+  424
+ ],
+ "fish_pstruh_1": [
+  586,
+  424
+ ],
+ "fish_sardinky_0": [
+  571,
+  181
+ ],
+ "fish_sardinky_1": [
+  571,
+  197
  ]
 }

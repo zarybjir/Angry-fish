@@ -11,6 +11,9 @@ const DIR = path.join(__dirname, 'obrazky'), OUT = path.join(DIR, 'rez');
 const EX = ['klid', 'mrk', 'lek', 'zasah', 'smich'];
 const SRC = {};
 for (const t of ['medvide', 'medved', 'kotlik', 'grizzly']) SRC[t] = EX.map(e => 'bear_' + t + '_' + e);
+for (const t of ['pstruh', 'stika', 'sumec', 'uhor']) SRC[t] = ['fish_' + t + '_0', 'fish_' + t + '_1'];
+SRC.sardinka = ['fish_sardinky_0', 'fish_sardinky_1'];
+SRC.ctverzubec = ['fish_ctverzubec_0', 'fish_ctverzubec_1', 'fish_ctverzubec_big'];
 
 // běží v prohlížeči: najde postavy oddělené pozadím, odstraní pozadí a vrátí PNG
 function cut({ src, n }) {
@@ -23,10 +26,11 @@ function cut({ src, n }) {
       const d = c.getImageData(0, 0, W, H), p = d.data;
       // „purpurovost“: o kolik je červená i modrá nad zelenou (pozadí ~230, postava < 0)
       const mg = i => Math.min(p[i], p[i + 2]) - p[i + 1];
-      // pozadí = vše purpurové spojené s okrajem obrázku (vnitřek postavy tak nic neztratí)
+      // pozadí = vše purpurové spojené s okrajem obrázku nebo s čistě purpurovou plochou (vnitřek postavy nic neztratí)
       const bg = new Uint8Array(W * H), st = [];
       for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x);
       for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
+      for (let k = 0; k < W * H; k++) if (mg(k * 4) > 150) st.push(k); // i uzavřené kusy pozadí (ucho kotlíku)
       while (st.length) {
         const k = st.pop();
         if (bg[k] || mg(k * 4) < 60) continue;

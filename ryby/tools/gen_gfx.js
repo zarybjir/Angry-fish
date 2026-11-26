@@ -25,18 +25,24 @@ const P = (strs, ...v) => strs.reduce((a, s, i) => a + s + (i < v.length ? (type
 // snímky z tools/obrazky/rez (vyrábí tools/cut_gfx.js); když snímek chybí, kreslí se vektorem
 const REZ = path.join(__dirname, 'obrazky/rez');
 const rez = fs.existsSync(path.join(REZ, 'rez.json')) ? JSON.parse(fs.readFileSync(path.join(REZ, 'rez.json'), 'utf8')) : {};
-// vloží snímek: šířka w (cm), střed x = cx, spodní okraj y = by
-const img = (name, w, cx, by) => {
-  const [pw, ph] = rez[name], h = w * ph / pw;
-  return P`<image href="data:image/png;base64,${fs.readFileSync(path.join(REZ, name + '.png')).toString('base64')}" x="${cx - w / 2}" y="${by - h}" width="${w}" height="${h}"/>`;
+// přidá snímek do atlasu: šířka w (cm), levý okraj x0, horní okraj y0; box = nejmenší rámeček
+// [x0, y0, x1, y1], který musí obrázek pokrýt (kvůli testu rozměrů); fx = SVG filtr
+const img = (name, w, x0, y0, box, fx = '') => {
+  const [pw, ph] = rez[name], h = w * ph / pw, d = fs.readFileSync(path.join(REZ, name + '.png')).toString('base64');
+  const f = fx && P`<filter id="f_${name}" color-interpolation-filters="sRGB"><feComponentTransfer>${fx}</feComponentTransfer></filter>`;
+  add(name, Math.min(box[0], x0), Math.min(box[1], y0), Math.max(box[2], x0 + w), Math.max(box[3], y0 + h),
+    f + P`<image href="data:image/png;base64,${d}" x="${x0}" y="${y0}" width="${w}" height="${h}"${fx ? ` filter="url(#f_${name})"` : ''}/>`);
 };
+// grizzly je ve zdrojovém obrázku stejně světlý jako medvěd: ztmavit
+const FX = { grizzly: '<feFuncR type="linear" slope=".7"/><feFuncG type="linear" slope=".64"/><feFuncB type="linear" slope=".62"/>' };
 
 // ---------- medvědi ----------
 // výrazy: klid, mrk (mrknutí), lek (leknutí), zasah, smich
 function bear(type, ex) {
   const b = BEARS[type], r = b.r * 100, col = b.col, line = '#3a2415';
   // hlava z obrázku: šířka i s ušima ~ průměr fyzikálního tělesa, spodek na okraji kruhu
-  if (rez['bear_' + type + '_' + ex]) return add('bear_' + type + '_' + ex, -1.1 * r, -1.55 * r, 1.1 * r, 1.05 * r, img('bear_' + type + '_' + ex, 2.1 * r, 0, r * 1.02));
+  const nm = 'bear_' + type + '_' + ex;
+  if (rez[nm]) { const w = 2.1 * r; return img(nm, w, -w / 2, r * 1.02 - w * rez[nm][1] / rez[nm][0], [-1.1 * r, -1.55 * r, 1.1 * r, 1.05 * r], FX[type]); }
   const griz = type === 'grizzly', cub = type === 'medvide', hat = !!b.hat;
   const ey = (hat ? 0.0 : -0.2) * r, ex0 = 0.37 * r, er = (cub ? 0.25 : 0.21) * r;
   let s = '';
@@ -91,6 +97,9 @@ function bear(type, ex) {
 // frame 0 a 1 = mrsknutí ocasem; big = nafouknutý čtverzubec
 function fish(type, frame, big) {
   const f = FISH[type], r = (big ? f.ab.r : f.r) * 100, lx = big ? r : r * f.lx, ly = big ? r : r * f.ly;
+  // obrázek: hlava na přední hraně těla, ocas za ním, svisle na střed; nafouknutý na střed i vodorovně
+  const nm = 'fish_' + type + '_' + (big ? 'big' : frame);
+  if (rez[nm]) { const w = big ? 2.6 * r : 2 * lx + 0.62 * r, h = w * rez[nm][1] / rez[nm][0]; return img(nm, w, big ? -w / 2 : lx * 1.04 - w, -h / 2, [0, 0, 0, 0]); }
   const col = f.col, edge = f.edge, fin = shade(col, -0.22), w = (frame ? 1 : -1) * 0.16 * r, rnd = mulberry32(hash(type));
   const st = `stroke="${edge}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
   const tx = -lx - 0.62 * r;
