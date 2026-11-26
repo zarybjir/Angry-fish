@@ -32,11 +32,10 @@ function bear(type, ex) {
     s += P`<circle cx="${sx * 0.68 * r}" cy="${-0.68 * r}" r="${0.3 * r}" fill="${col}" stroke="${line}" stroke-width="5"/>`;
     s += P`<circle cx="${sx * 0.68 * r}" cy="${-0.68 * r}" r="${0.15 * r}" fill="${shade(col, 0.35)}"/>`;
   }
-  s += P`<circle r="${r}" fill="${col}" stroke="${line}" stroke-width="5"/>`;
-  // stín dole a lesk nahoře
+  s += P`<circle r="${r}" fill="${col}" stroke="${line}" stroke-width="6"/>`;
+  // stín dole
   const a0 = 0.35, x = Math.cos(a0) * r * 0.96, y = Math.sin(a0) * r * 0.96;
   s += P`<path d="M${x},${y} A${r * 0.96},${r * 0.96} 0 0 1 ${-x},${y} A${r * 1.5},${r * 1.5} 0 0 0 ${x},${y}Z" fill="${shade(col, -0.22)}"/>`;
-  s += P`<ellipse cx="${-0.42 * r}" cy="${-0.55 * r}" rx="${0.26 * r}" ry="${0.13 * r}" fill="#fff" opacity=".2" transform="rotate(-32 ${-0.42 * r} ${-0.55 * r})"/>`;
   if (griz) s += P`<path d="M${-0.3 * r},${-0.95 * r} l${0.1 * r},${-0.2 * r} l${0.1 * r},${0.14 * r} l${0.1 * r},${-0.2 * r} l${0.1 * r},${0.14 * r} l${0.1 * r},${-0.16 * r} l${0.1 * r},${0.26 * r}Z" fill="${col}" stroke="${line}" stroke-width="4" stroke-linejoin="round"/>`;
   if (cub) s += P`<path d="M${-0.05 * r},${-0.98 * r} q${-0.05 * r},${-0.28 * r} ${0.2 * r},${-0.3 * r} q${-0.12 * r},${0.1 * r} ${-0.04 * r},${0.28 * r}" fill="${col}" stroke="${line}" stroke-width="4" stroke-linejoin="round"/>`;
   if (hat) { // přilba z kotlíku
@@ -45,7 +44,6 @@ function bear(type, ex) {
     s += P`<path d="M${-0.92 * r},${hy} A${0.92 * r},${0.92 * r} 0 0 1 ${0.92 * r},${hy}Z" fill="${m}" stroke="${ml}" stroke-width="5" stroke-linejoin="round"/>`;
     s += P`<path d="M${-0.7 * r},${hy - 0.25 * r} A${0.72 * r},${0.72 * r} 0 0 1 ${-0.2 * r},${hy - 0.68 * r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".45"/>`;
     s += P`<rect x="${-1.02 * r}" y="${hy - 0.03 * r}" width="${2.04 * r}" height="${0.15 * r}" rx="${0.07 * r}" fill="${shade(m, -0.2)}" stroke="${ml}" stroke-width="5"/>`;
-    s += P`<path d="M${0.35 * r},${hy - 0.6 * r} l${0.1 * r},${0.12 * r} l${-0.02 * r},${0.14 * r}" fill="none" stroke="${ml}" stroke-width="3" stroke-linecap="round"/>`;
   }
   // čenich
   s += P`<ellipse cy="${0.34 * r}" rx="${0.48 * r}" ry="${0.36 * r}" fill="#f0d9b5" stroke="${line}" stroke-width="3"/>`;
@@ -82,7 +80,7 @@ function bear(type, ex) {
 function fish(type, frame, big) {
   const f = FISH[type], r = (big ? f.ab.r : f.r) * 100, lx = big ? r : r * f.lx, ly = big ? r : r * f.ly;
   const col = f.col, edge = f.edge, fin = shade(col, -0.22), w = (frame ? 1 : -1) * 0.16 * r, rnd = mulberry32(hash(type));
-  const st = `stroke="${edge}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+  const st = `stroke="${edge}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
   const tx = -lx - 0.62 * r;
   let s = '';
   // ocas, hřbetní ploutev
@@ -101,22 +99,17 @@ function fish(type, frame, big) {
     : P`<ellipse rx="${lx}" ry="${ly}"`;
   s += body + P` fill="${col}"/>`;
   s += P`<ellipse cy="${ly * 0.4}" rx="${lx * 0.8}" ry="${ly * 0.5}" fill="${f.belly}"/>`;
-  s += P`<ellipse cx="${-lx * 0.15}" cy="${-ly * 0.55}" rx="${lx * 0.5}" ry="${ly * 0.16}" fill="#fff" opacity=".22"/>`;
   // kresba podle druhu
-  if (type === 'pstruh') {
-    s += P`<ellipse cx="${-lx * 0.1}" cy="${ly * 0.02}" rx="${lx * 0.7}" ry="${ly * 0.11}" fill="#e9837b" opacity=".65"/>`;
-    for (let i = 0; i < 9; i++) s += P`<circle cx="${(rnd() * 1.3 - 0.85) * lx}" cy="${-(0.2 + rnd() * 0.45) * ly}" r="${2 + rnd() * 1.6}" fill="${shade(col, -0.45)}"/>`;
-  } else if (type === 'sardinky') s += P`<path d="M${-lx * 0.85},${-ly * 0.1} Q0,${-ly * 0.35} ${lx * 0.5},${-ly * 0.12}" fill="none" stroke="${shade(col, -0.4)}" stroke-width="3.5" stroke-linecap="round"/>`;
-  else if (type === 'stika') for (let i = 0; i < 8; i++) s += P`<ellipse cx="${(i / 8 * 1.5 - 0.85) * lx}" cy="${(i & 1 ? -0.5 : -0.12) * ly}" rx="${4.2}" ry="${2.6}" fill="${shade(col, 0.5)}"/>`;
+  if (type === 'pstruh')    s += P`<ellipse cx="${-lx * 0.1}" cy="${ly * 0.02}" rx="${lx * 0.7}" ry="${ly * 0.11}" fill="#e9837b" opacity=".65"/>`;
+  else if (type === 'sardinky') s += P`<path d="M${-lx * 0.85},${-ly * 0.1} Q0,${-ly * 0.35} ${lx * 0.5},${-ly * 0.12}" fill="none" stroke="${shade(col, -0.4)}" stroke-width="3.5" stroke-linecap="round"/>`;
+  else if (type === 'stika') for (let i = 0; i < 3; i++) s += P`<ellipse cx="${(i * 0.42 - 0.7) * lx}" cy="${-0.35 * ly}" rx="${7}" ry="${3.6}" fill="${shade(col, 0.5)}"/>`;
   else if (type === 'uhor') s += P`<path d="M${-lx * 0.85},${-ly * 0.1} l${lx * 0.2},${-ly * 0.35} l${lx * 0.15},${ly * 0.4} l${lx * 0.2},${-ly * 0.4} l${lx * 0.15},${ly * 0.4} l${lx * 0.2},${-ly * 0.4}" fill="none" stroke="${shade(col, -0.35)}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-  else if (type === 'sumec') for (let i = 0; i < 6; i++) s += P`<circle cx="${(rnd() * 1.2 - 0.8) * lx}" cy="${-(0.25 + rnd() * 0.4) * ly}" r="${3 + rnd() * 2}" fill="${shade(col, -0.3)}"/>`;
-  s += body + P` fill="none" stroke="${edge}" stroke-width="5"/>`;
+  s += body + P` fill="none" stroke="${edge}" stroke-width="6"/>`;
   if (!big) {
-    s += P`<path d="M${lx * 0.3},${-ly * 0.5} Q${lx * 0.18},0 ${lx * 0.3},${ly * 0.5}" fill="none" stroke="${edge}" stroke-width="3" opacity=".55" stroke-linecap="round"/>`;
     s += P`<path d="M${lx * 0.12},${ly * 0.22} q${-lx * 0.3},${ly * 0.12} ${-lx * 0.32},${ly * 0.62 + w * 0.4} q${lx * 0.34},${-ly * 0.04} ${lx * 0.32},${-ly * 0.62 - w * 0.4}Z" fill="${fin}" stroke="${edge}" stroke-width="3" stroke-linejoin="round"/>`;
   }
   // oko a tlama
-  const er = Math.min(0.36 * r, ly * 0.52) * (type === 'sumec' ? 0.72 : 1) * (big ? 0.8 : 1);
+  const er = Math.min(0.42 * r, ly * 0.6) * (type === 'sumec' ? 0.72 : 1) * (big ? 0.8 : 1);
   const ex = lx * (big ? 0.42 : 0.56), ey = -ly * (type === 'sumec' ? 0.32 : 0.22);
   s += P`<circle cx="${ex}" cy="${ey}" r="${er}" fill="${type === 'stika' ? '#fff3b0' : '#fff'}" stroke="${edge}" stroke-width="3"/>`;
   s += P`<circle cx="${ex + er * 0.18}" cy="${ey + er * 0.05}" r="${er * (big ? 0.3 : 0.52)}" fill="#1c1c1c"/><circle cx="${ex + er * 0.02}" cy="${ey - er * 0.2}" r="${er * 0.18}" fill="#fff"/>`;
@@ -144,30 +137,24 @@ function block(mat, shape, st) {
   if (mat === 'led') {
     s += P`<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" fill="#bfe6f5"/>`;
     s += P`<rect x="${-hw + 5}" y="${-hh + 5}" width="${w - 10}" height="${h - 10}" rx="3" fill="#dcf3fb"/>`;
-    for (let i = 0; i < Math.max(2, L / 60 | 0); i++) { // šikmé odlesky
+    for (let i = 0; i < Math.max(1, L / 90 | 0); i++) { // šikmé odlesky
       const p = (rnd() - 0.5) * L * 0.8, t = 6 + rnd() * 10;
       s += hor ? P`<path d="M${p},${-hh} l${t},0 l${-h * 0.7},${h} l${-t},0Z" fill="#fff" opacity=".6"/>` : P`<path d="M${-hw},${p} l0,${t} l${w},${-w * 0.7} l0,${-t}Z" fill="#fff" opacity=".6"/>`;
     }
-    for (let i = 0; i < L / 50; i++) s += P`<circle cx="${(rnd() - 0.5) * w * 0.8}" cy="${(rnd() - 0.5) * h * 0.8}" r="${1.5 + rnd() * 2}" fill="none" stroke="#8cc9e3" stroke-width="1.5"/>`;
   } else if (mat === 'drevo') {
     s += P`<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" fill="#cf9655"/>`;
-    const nl = Math.max(2, Math.min(w, h) / 9 | 0);
+    const nl = Math.max(2, Math.min(w, h) / 18 | 0);
     for (let i = 1; i < nl; i++) { // léta dřeva
       const o = -Math.min(w, h) / 2 + i * Math.min(w, h) / nl, a = (rnd() - 0.5) * 6, b = (rnd() - 0.5) * 6;
       s += hor ? P`<path d="M${-hw},${o} C${-hw / 3},${o + a} ${hw / 3},${o + b} ${hw},${o}" fill="none" stroke="#b07a3e" stroke-width="2.2"/>`
         : P`<path d="M${o},${-hh} C${o + a},${-hh / 3} ${o + b},${hh / 3} ${o},${hh}" fill="none" stroke="#b07a3e" stroke-width="2.2"/>`;
     }
     if (L > 60) { const kx = hor ? (rnd() - 0.5) * w * 0.5 : 0, ky = hor ? 0 : (rnd() - 0.5) * h * 0.5; s += P`<ellipse cx="${kx}" cy="${ky}" rx="${hor ? 7 : 4.5}" ry="${hor ? 4.5 : 7}" fill="#a06a32" stroke="#8a5826" stroke-width="2"/>`; }
-    for (const sg of [-1, 1]) { // tmavší konce a hřebíky
-      s += hor ? P`<rect x="${sg > 0 ? hw - 8 : -hw}" y="${-hh}" width="8" height="${h}" fill="#b7813f"/>` : P`<rect x="${-hw}" y="${sg > 0 ? hh - 8 : -hh}" width="${w}" height="8" fill="#b7813f"/>`;
-      s += hor ? P`<circle cx="${sg * (hw - 4)}" cy="0" r="1.8" fill="#5e3a1a"/>` : P`<circle cx="0" cy="${sg * (hh - 4)}" r="1.8" fill="#5e3a1a"/>`;
-    }
     s += hor ? P`<rect x="${-hw}" y="${-hh}" width="${w}" height="5" fill="#fff" opacity=".22"/>` : P`<rect x="${-hw}" y="${-hh}" width="5" height="${h}" fill="#fff" opacity=".22"/>`;
   } else {
     s += P`<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" fill="#a3a9ae"/>`;
     s += P`<path d="M${-hw},${-hh} h${w} l-7,7 h${-w + 14} v${h - 14} l-7,7Z" fill="#c6cbcf"/>`;
     s += P`<path d="M${hw},${hh} h${-w} l7,-7 h${w - 14} v${-h + 14} l7,-7Z" fill="#7f858a"/>`;
-    for (let i = 0; i < w * h / 260; i++) s += P`<circle cx="${(rnd() - 0.5) * (w - 18)}" cy="${(rnd() - 0.5) * (h - 18)}" r="${1 + rnd() * 2.2}" fill="${rnd() < 0.5 ? '#8b9196' : '#b9bec3'}"/>`;
   }
   // praskliny: lomené čáry napříč kratším rozměrem
   const cr = [];
@@ -185,7 +172,7 @@ function block(mat, shape, st) {
     s += P`<path d="M${-hw},${-hh} l${Math.min(14, w * 0.4)},0 l${-Math.min(14, w * 0.4)},${Math.min(11, h * 0.4)}Z M${hw},${hh} l${-Math.min(12, w * 0.4)},0 l${Math.min(12, w * 0.4)},${-Math.min(14, h * 0.4)}Z" fill="${edge}" opacity=".6"/>`;
     s += P`<rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" fill="#000" opacity=".07"/>`;
   }
-  s += P`</g><rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" rx="4" fill="none" stroke="${edge}" stroke-width="5"/>`;
+  s += P`</g><rect x="${-hw}" y="${-hh}" width="${w}" height="${h}" rx="4" fill="none" stroke="${edge}" stroke-width="6"/>`;
   add('blk_' + mat + '_' + shape + '_' + st, -hw, -hh, hw, hh, s);
 }
 

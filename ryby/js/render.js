@@ -80,85 +80,65 @@ const R = {
     const mk = (w, h) => { const cv = document.createElement('canvas'); cv.width = Math.ceil(w * d); cv.height = Math.ceil(h * d); const c = cv.getContext('2d'); c.scale(d, d); return [cv, c]; };
     const tile = Math.max(W, 900), bg = this.bg = { tile };
     let cv, c;
-    // obloha
+    // obloha: plynulý přechod a slunce jako plochý kotouč
     [cv, c] = mk(W, H); bg.sky = cv;
-    let g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#6db9e6'); g.addColorStop(0.6, '#bfe4f3'); g.addColorStop(1, '#f3f6e4');
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#74c0ea'); g.addColorStop(0.75, '#c9e8f5');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createRadialGradient(W * 0.8, H * 0.2, 0, W * 0.8, H * 0.2, H * 0.3);
-    g.addColorStop(0, 'rgba(255,250,210,.95)'); g.addColorStop(0.18, 'rgba(255,246,190,.9)'); g.addColorStop(0.2, 'rgba(255,244,190,.35)'); g.addColorStop(1, 'rgba(255,244,190,0)');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = 'rgba(255,248,205,.35)'; c.beginPath(); c.arc(W * 0.8, H * 0.2, H * 0.085, 0, 7); c.fill();
+    c.fillStyle = '#fff6c9'; c.beginPath(); c.arc(W * 0.8, H * 0.2, H * 0.06, 0, 7); c.fill();
     // hory a mraky: spodní okraj vrstvy = čára země
     [cv, c] = mk(tile, H); bg.far = cv;
-    const ridge = (base, amp, col, edge, ph) => {
-      const y = x => H * (base - amp * (Math.sin(x / tile * 6.283 * 2 + ph) * 0.5 + Math.sin(x / tile * 6.283 * 5 + ph * 2) * 0.3 + Math.abs(Math.sin(x / tile * 6.283 * 4 + ph * 3)) * 0.5));
+    const ridge = (base, amp, col, ph) => {
       c.beginPath(); c.moveTo(0, H);
-      for (let x = 0; x <= tile; x += 6) c.lineTo(x, y(x));
-      c.lineTo(tile, H); c.closePath();
-      c.fillStyle = col; c.fill();
-      c.beginPath(); for (let x = 0; x <= tile; x += 6) c.lineTo(x, y(x));
-      c.strokeStyle = edge; c.lineWidth = 2; c.stroke();
+      for (let x = 0; x <= tile; x += 6) { const t = x / tile * 6.283; c.lineTo(x, H * (base - amp * (Math.sin(t * 2 + ph) * 0.5 + Math.sin(t * 5 + ph * 2) * 0.3 + Math.abs(Math.sin(t * 4 + ph * 3)) * 0.5))); }
+      c.lineTo(tile, H); c.fillStyle = col; c.fill();
     };
-    ridge(0.7, 0.13, '#b4cde2', '#d6e6f1', 1);
-    ridge(0.8, 0.09, '#97b9cf', '#b9d2df', 4);
-    c.fillStyle = 'rgba(255,255,255,.9)';
-    for (let i = 0; i < 6; i++) { // mraky ze shluků kruhů
-      const cx = (i + rnd() * 0.7) * tile / 6, cy = H * (0.2 + rnd() * 0.22), r = H * (0.02 + rnd() * 0.02);
+    ridge(0.7, 0.13, '#b3d6ea', 1);
+    ridge(0.8, 0.09, '#9fcbe2', 4);
+    c.fillStyle = '#f2faff';
+    for (let i = 0; i < 3; i++) { // mraky ze shluků kruhů
+      const cx = (i + 0.15 + rnd() * 0.6) * tile / 3, cy = H * (0.16 + rnd() * 0.2), r = H * (0.028 + rnd() * 0.014);
       for (const o of [0, -tile, tile]) {
-        for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(cx + o + (k - 2) * r * 1.1, cy - (k === 2 ? r * 0.6 : k % 2 ? r * 0.35 : 0), r * (k === 2 ? 1.25 : 1), 0, 7); c.fill(); }
-        c.beginPath(); c.ellipse(cx + o, cy + r * 0.55, r * 3, r * 0.6, 0, 0, 7); c.fill();
+        for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(cx + o + (k - 1) * r * 1.3, cy - (k === 1 ? r * 0.55 : 0), r * (k === 1 ? 1.3 : 1), 0, 7); c.fill(); }
+        c.fillRect(cx + o - r * 1.3, cy, r * 2.6, r);
       }
     }
-    // les a řeka
+    // les a řeka: kopce a dvě řady jednobarevných siluet stromů
     [cv, c] = mk(tile, H); bg.mid = cv;
-    c.fillStyle = '#9ccf9a'; c.beginPath(); c.moveTo(0, H);
+    c.fillStyle = '#a2d89c'; c.beginPath(); c.moveTo(0, H);
     for (let x = 0; x <= tile; x += 8) c.lineTo(x, H * (0.84 - 0.04 * Math.sin(x / tile * 6.283 * 3 + 1) - 0.02 * Math.sin(x / tile * 6.283 * 7)));
     c.lineTo(tile, H); c.fill();
-    const trees = [];
-    for (let i = 0; i < tile / 26; i++) trees.push([rnd() * tile, 0.1 + rnd() * 0.17, rnd()]);
-    trees.sort((a, b) => a[1] - b[1]); // menší (vzdálenější) dřív
-    for (const [x, hh, v] of trees) for (const o of [0, -tile, tile]) this.tree(c, x + o, H - s0 * 0.45, H * hh, v);
+    for (const [n, h0, col] of [[Math.round(tile / 100), 0.13, '#84c890'], [Math.round(tile / 150), 0.19, '#67b47b']])
+      for (let i = 0; i < n; i++) {
+        const x = (i + 0.2 + rnd() * 0.6) * tile / n, h = H * h0 * (0.8 + rnd() * 0.4);
+        for (const o of [0, -tile, tile]) this.tree(c, x + o, H - s0 * 0.45, h, col);
+      }
     const ry = H - s0 * 0.55; // řeka těsně nad čarou země
-    c.fillStyle = '#5fa8d6'; c.fillRect(0, ry, tile, s0 * 0.6);
-    c.fillStyle = '#4c93c3'; c.fillRect(0, ry, tile, 3);
-    c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.lineCap = 'round';
-    for (let i = 0; i < tile / 40; i++) { const x = rnd() * tile, y = ry + 8 + rnd() * (s0 * 0.45 - 8), l = 10 + rnd() * 22; c.beginPath(); c.moveTo(x, y); c.lineTo(x + l, y); c.stroke(); }
+    c.fillStyle = '#6db6e2'; c.fillRect(0, ry, tile, s0 * 0.6);
+    c.fillStyle = '#a5d8f2'; c.fillRect(0, ry, tile, 3);
     // země: dlaždice GT metrů, od trávy po spodní okraj obrazu
     const GT = 8, gh = VIEW.ground + 0.35, k = s0 * 1.3;
     [cv, c] = mk(GT * k, gh * k); bg.ground = cv; bg.gt = GT; bg.gh = gh;
     c.scale(k, k); // dál v metrech, y dolů, tráva začíná v y = 0.35
-    g = c.createLinearGradient(0, 0.35, 0, gh);
-    g.addColorStop(0, '#8a6442'); g.addColorStop(1, '#5c4029');
-    c.fillStyle = g; c.fillRect(0, 0.4, GT, gh);
-    for (let i = 0; i < 26; i++) { // kameny v hlíně
-      const x = rnd() * GT, y = 0.75 + rnd() * (gh - 0.9), r = 0.05 + rnd() * 0.1;
-      c.fillStyle = rnd() < 0.5 ? '#a08a72' : '#74593f';
-      for (const o of [0, -GT, GT]) { c.beginPath(); c.ellipse(x + o, y, r * 1.4, r, 0, 0, 7); c.fill(); }
-    }
-    c.fillStyle = '#3f7d3a'; c.fillRect(0, 0.33, GT, 0.32); // tmavý lem trávy
+    c.fillStyle = '#8b6543'; c.fillRect(0, 0.4, GT, gh);
+    c.fillStyle = '#7a5738'; c.beginPath(); c.moveTo(0, gh); // tmavší spodní vrstva hlíny
+    for (let i = 0; i <= 40; i++) c.lineTo(i * GT / 40, 1.25 + 0.07 * Math.sin(i / 40 * 6.283 * 3));
+    c.lineTo(GT, gh); c.fill();
+    c.fillStyle = '#4b9440'; c.fillRect(0, 0.33, GT, 0.32); // tmavý lem trávy
     c.beginPath(); c.moveTo(0, 0.58);
     for (let i = 0; i <= 32; i++) c.quadraticCurveTo((i - 0.5) * GT / 32, 0.74, i * GT / 32, 0.6); // vlnitý spodní okraj
-    c.lineTo(GT, 0.35); c.lineTo(0, 0.35); c.fillStyle = '#62b04e'; c.fill();
-    c.fillStyle = '#86cf63'; c.fillRect(0, 0.35, GT, 0.07);
-    c.strokeStyle = '#3f7d3a'; c.lineWidth = 0.035; c.lineCap = 'round';
-    for (let i = 0; i < 40; i++) { // stébla nad čarou země
-      const x = rnd() * GT, h = 0.1 + rnd() * 0.2, l = (rnd() - 0.5) * 0.16;
-      c.strokeStyle = rnd() < 0.5 ? '#4f9a42' : '#6bbb55';
-      for (const o of [0, -GT, GT]) { c.beginPath(); c.moveTo(x + o, 0.38); c.quadraticCurveTo(x + o, 0.38 - h * 0.6, x + o + l, 0.38 - h); c.stroke(); }
-    }
+    c.lineTo(GT, 0.35); c.lineTo(0, 0.35); c.fillStyle = '#6cbd4f'; c.fill();
+    c.fillStyle = '#8fd669'; c.fillRect(0, 0.35, GT, 0.07);
   },
 
-  // jehličnan ze tří pater; v = odstín
-  tree(c, x, y, h, v) {
-    const w = h * 0.42;
-    c.fillStyle = '#6b4a2b'; c.fillRect(x - w * 0.08, y - h * 0.15, w * 0.16, h * 0.15);
-    for (let i = 0; i < 3; i++) {
-      const b = y - h * (0.1 + i * 0.26), t = b - h * 0.42, hw = w * (0.5 - i * 0.11);
-      c.fillStyle = v < 0.5 ? '#3f8a55' : '#4a9960';
-      c.beginPath(); c.moveTo(x - hw, b); c.lineTo(x, t); c.lineTo(x + hw, b); c.closePath(); c.fill();
-      c.fillStyle = 'rgba(20,60,40,.25)';
-      c.beginPath(); c.moveTo(x, b); c.lineTo(x, t); c.lineTo(x + hw, b); c.closePath(); c.fill();
-    }
+  // jehličnan: jednobarevná silueta ze dvou pater
+  tree(c, x, y, h, col) {
+    const w = h * 0.5;
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x - w * 0.5, y); c.lineTo(x - w * 0.12, y - h * 0.5); c.lineTo(x - w * 0.36, y - h * 0.5);
+    c.lineTo(x, y - h); c.lineTo(x + w * 0.36, y - h * 0.5); c.lineTo(x + w * 0.12, y - h * 0.5); c.lineTo(x + w * 0.5, y);
+    c.fill();
   },
 
   drawBg(c) {
@@ -222,8 +202,6 @@ const R = {
     c.fillStyle = '#8c8478'; c.strokeStyle = '#4a443c'; c.lineWidth = 0.07;
     c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h);
     c.fillStyle = '#a39b8e'; c.fillRect(x + 0.06, y + h - 0.3, w - 0.12, 0.12);
-    c.fillStyle = '#736b60';
-    for (let i = 0.4; i < w - 0.3; i += 0.9) c.fillRect(x + i, y + h * (0.25 + (i * 7 % 3) * 0.15), 0.35, 0.07);
     c.fillStyle = '#62b04e'; c.strokeStyle = '#3f7d3a'; c.lineWidth = 0.05;
     c.fillRect(x - 0.05, y + h - 0.14, w + 0.1, 0.2); c.strokeRect(x - 0.05, y + h - 0.14, w + 0.1, 0.2);
   },
