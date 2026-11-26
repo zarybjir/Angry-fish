@@ -1,11 +1,11 @@
 'use strict';
 // ---------- uložený postup (localStorage) ----------
 // Postup (klíč ryby): { v: 1, lv: { <id úrovně>: { s: hvězdy 0–3, b: nejlepší skóre } } }
-// Nastavení (klíč ryby-set): { snd: zvuk zapnutý }
+// Nastavení (klíč ryby-set): { snd: zvuk zapnutý, fast: klepnutí po zásahu přeskočí doznívání }
 const Save = {
   KEY: 'ryby', SET: 'ryby-set',
   d: { v: 1, lv: {} },
-  opt: { snd: true },
+  opt: { snd: true, fast: true },
 
   load() {
     this.d = { v: 1, lv: {} };
@@ -13,10 +13,10 @@ const Save = {
       const o = JSON.parse(localStorage.getItem(this.KEY));
       if (o && o.lv && typeof o.lv === 'object') this.d.lv = o.lv;
     } catch (e) {}
-    this.opt = { snd: true };
+    this.opt = { snd: true, fast: true };
     try {
       const o = JSON.parse(localStorage.getItem(this.SET));
-      if (o && typeof o.snd === 'boolean') this.opt.snd = o.snd;
+      for (const k of ['snd', 'fast']) if (o && typeof o[k] === 'boolean') this.opt[k] = o[k];
     } catch (e) {}
   },
 

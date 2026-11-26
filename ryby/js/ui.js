@@ -27,10 +27,11 @@ const UI = {
 
   // ---------- hlavní nabídka ----------
   title(c, W, H) {
-    const bw = Math.min(300, W - 48), bh = 56, x = (W - bw) / 2, y0 = H / 2 - 20;
+    const bw = Math.min(340, W - 48), bh = 52, x = (W - bw) / 2, y0 = Math.min(H / 2 - 20, H - 3 * (bh + 12) - 12);
     const b = this.btns = [
       { id: 'menu', x, y: y0, w: bw, h: bh, t: 'Hrát' },
-      { id: 'sound', x, y: y0 + bh + 14, w: bw, h: bh, t: Save.opt.snd ? 'Zvuk: zapnuto' : 'Zvuk: vypnuto' },
+      { id: 'sound', x, y: y0 + bh + 12, w: bw, h: bh, t: Save.opt.snd ? 'Zvuk: zapnuto' : 'Zvuk: vypnuto' },
+      { id: 'fast', x, y: y0 + 2 * (bh + 12), w: bw, h: bh, t: Save.opt.fast ? 'Přeskočení klepnutím: zapnuto' : 'Přeskočení klepnutím: vypnuto' },
     ];
     c.fillStyle = 'rgba(20,35,45,.6)'; c.fillRect(0, 0, W, H);
     c.fillStyle = '#fff'; c.textAlign = 'center';

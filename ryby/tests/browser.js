@@ -95,6 +95,12 @@ const ok = (c, msg) => { if (!c) throw new Error(msg); };
       await pg.evaluate('R.zoom(1 / R.z)');
       await pg.keyboard.press('r');
       ok(await st() === 'aim', 'klávesa R');
+      // klepnutí po zásahu přeskočí doznívání a na prut hned přijde další ryba
+      await (await shoot(sol[0], sol[1]))();
+      await pg.waitForFunction('App.game.state === "settle" && App.game.t - App.game.hitT >= PH.skipT + 5', null, { timeout: 30000 });
+      await pg.mouse.click(vp.width / 2, vp.height / 3);
+      ok(['aim', 'won', 'lost'].includes(await st()), 'klepnutí nepřeskočilo doznívání: ' + await st());
+      await pg.keyboard.press('r');
 
       // uložený postup, výběr úrovně
       if (end === 'won') {

@@ -18,6 +18,7 @@ const App = {
   menu() { this.screen = 'menu'; UI.sel = this.li; },
   title() { this.screen = 'title'; UI.tsel = 0; },
   sound() { Save.setOpt('snd', !Save.opt.snd); Sfx.on = Save.opt.snd; },
+  fast() { Save.setOpt('fast', !Save.opt.fast); },
   // o obrazovku zpět: úroveň → výběr → hlavní nabídka; false = už není kam
   back() {
     if (this.screen === 'play') this.menu();
@@ -49,7 +50,7 @@ const App = {
         if (g.state === 'aim') {
           const w = R.toWorld(px, py);
           if (Math.hypot(w.x - SLING.x - g.pull.x, w.y - SLING.y - g.pull.y) < SLING.grab && g.aimStart()) return 'aim';
-        } else if (g.ability()) return null;
+        } else if (g.ability() || Save.opt.fast && g.skip()) return null;
         return 'pan';
       },
       aimMove: (px, py) => { const w = R.toWorld(px, py); this.game.aimTo(w.x, w.y); },
@@ -61,14 +62,14 @@ const App = {
       fire: () => {
         Sfx.unlock();
         const g = this.game;
-        if (this.screen === 'title') this.act(UI.tsel ? 'sound' : 'menu');
+        if (this.screen === 'title') this.act(UI.btns[UI.tsel].id);
         else if (this.screen === 'menu') this.act('lvl' + UI.sel);
         else if (g.state === 'aim') g.release();
         else if (g.state === 'won') this.next();
-        else g.ability();
+        else g.ability() || Save.opt.fast && g.skip();
       },
       nav: (dx, dy) => {
-        if (this.screen === 'title') { if (dy) UI.tsel = clamp(UI.tsel + dy, 0, 1); return; }
+        if (this.screen === 'title') { if (dy) UI.tsel = clamp(UI.tsel + dy, 0, UI.btns.length - 1); return; }
         if (this.screen !== 'menu') return;
         const i = UI.sel + dx + dy * UI.cols;
         if (i >= 0 && i < LEVELS.length && Save.open(i)) UI.sel = i;

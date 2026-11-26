@@ -7,6 +7,7 @@ const PH = {
   dt: 1 / 60, g: -10,
   thr: 2,                 // impulz nárazu, pod kterým se nic nepoškodí
   calmV: 0.15, calmN: 45, // svět je v klidu: rychlosti pod calmV po calmN kroků
+  skipT: 20,              // kroky po prvním nárazu, než jde doznívání přeskočit (klepnutí na schopnost ho nespustí)
   settle: 90,             // kroky uklidnění po načtení úrovně
   bearDamp: 1.5,          // tlumení otáčení medvědů
   fishDamp: 4, fishT: 150, // ryba po prvním nárazu: tlumení otáčení a kroky, než zmizí

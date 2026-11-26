@@ -71,6 +71,19 @@ class Game {
 
   ability() { return this.state === 'fly' && !!this.fish && fishAbility(this, this.fish); }
 
+  // přeskočí doznívání: fyzika doběhne hned, výsledek je stejný jako při čekání.
+  // Drobné nárazy se zahodí (jinak by naráz zazněly všechny), rozbití a body zůstanou.
+  skip() {
+    if (this.state !== 'settle' || this.t - this.hitT < PH.skipT) return false;
+    const n = this.ev.length;
+    while (this.state === 'settle') {
+      this.step();
+      for (let i = this.ev.length - 1; i >= n; i--) if (this.ev[i].k === 'hit') this.ev.splice(i, 1);
+    }
+    this.acc = 0;
+    return true;
+  }
+
   // ---------- smyčka ----------
   update(dt) {
     this.acc += Math.min(dt, 0.1);

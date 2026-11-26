@@ -11,8 +11,8 @@ const test = (name, fn) => tests.push([name, fn]);
 const ok = (c, msg) => { if (!c) throw new Error(msg); };
 const flying = g => g.state === 'fly' || g.state === 'settle';
 
-// odehraje výstřely [úhel, síla] a nechá svět doznít
-function play(lvl, shots) {
+// odehraje výstřely [úhel, síla] a nechá svět doznít; skip = po nárazu doznívání přeskočit
+function play(lvl, shots, skip) {
   const g = new Game(lvl);
   for (const s of shots) {
     if (g.state !== 'aim') break;
@@ -20,6 +20,7 @@ function play(lvl, shots) {
     for (let n = 0; flying(g); n++) {
       ok(n < 3000, 'výstřel neskončil');
       if (n === s[2]) g.ability(); // třetí číslo = krok, ve kterém se spustí schopnost
+      if (skip && g.skip()) continue;
       g.step();
     }
   }
@@ -253,6 +254,20 @@ test('úhoř: výboj zasáhne medvěda za zdí, vzdáleného ne', () => {
   ok(far.hp === far.max, 'vzdálený medvěd byl zasažen');
 });
 
+test('přeskočení: doznívání doběhne hned a výsledek je stejný jako při čekání', () => {
+  const snap = g => JSON.stringify([g.score, g.state, g.queue, g.P.ents.map(e => [e.x, e.y, e.a, e.hp])]);
+  for (const lvl of LEVELS.slice(0, 6)) ok(snap(play(lvl, lvl.sol, true)) === snap(play(lvl, lvl.sol)), lvl.id + ': výsledek se liší');
+  const g = new Game(LEVELS[0]);
+  ok(!g.skip(), 'při míření nejde přeskočit');
+  g.shoot(LEVELS[0].sol[0][0], LEVELS[0].sol[0][1]);
+  while (g.state === 'fly') { ok(!g.skip(), 'za letu nejde přeskočit'); g.step(); }
+  ok(!g.skip(), 'hned po nárazu nejde přeskočit (klepnutí na schopnost)');
+  for (let i = 0; i < PH.skipT; i++) g.step();
+  const hits = () => g.ev.filter(e => e.k === 'hit').length, h0 = hits();
+  ok(g.skip() && g.state !== 'settle', 'přeskočení neproběhlo');
+  ok(hits() === h0, 'při přeskočení přibyly drobné nárazy');
+});
+
 test('medvědi: výdrž roste od medvíděte po grizzlyho', () => {
   const b = BEARS;
   ok(b.medvide.hp < b.medved.hp && b.medved.hp < b.kotlik.hp && b.kotlik.hp < b.grizzly.hp, 'výdrž');
@@ -314,7 +329,9 @@ test('nastavení: zvuk se ukládá zvlášť a přežije poškozená data', () =
   ok(Save.opt.snd === true, 'výchozí zvuk má být zapnutý');
   Save.setOpt('snd', false); Save.load();
   ok(Save.opt.snd === false, 'vypnutý zvuk se neuložil');
-  for (const raw of ['{', 'null', '{"snd":"x"}']) { localStorage.setItem(Save.SET, raw); Save.load(); ok(Save.opt.snd === true, raw); }
+  for (const raw of ['{', 'null', '{"snd":"x"}']) { localStorage.setItem(Save.SET, raw); Save.load(); ok(Save.opt.snd === true && Save.opt.fast === true, raw); }
+  localStorage.setItem(Save.SET, '{"snd":false}'); Save.load();
+  ok(Save.opt.snd === false && Save.opt.fast === true, 'starší nastavení bez přeskočení');
   localStorage.removeItem(Save.SET); Save.load();
   Save.put('led-1', 2, 100); Save.put('drevo-1', 3, 100);
   ok(Save.stars() === 5, 'součet hvězd');
