@@ -203,3 +203,17 @@ Android obal načítá hru ze stálého https originu (`WebViewAssetLoader`), ab
 
 - Texty ve hře, komentáře v kódu, README i commity česky. Texty ve hře neutrálně.
 - Krátké názvy, kompaktní kód, sekce oddělené `// ---------- název ----------`.
+
+## Stav a otevřené body
+
+Hotovo je všech šest kroků z Pořadí prací (18 úrovní prvního prostředí, Android obal). Co zbývá:
+
+- **Neověřeno na zařízení:** zvuky nikdo neposlouchal, gamepad a gesto dvěma prsty nikdo nezkoušel,
+  plynulost na telefonu se neměřila. Obtížnost úrovní je odhadnutá jen nástrojem `solve.js`.
+- **Aktualizace aplikace** nejsou vyřešené: v repu nejsou podpisové secrets, vzniká debug APK.
+  Zamýšlená cesta je podepsané vydání přes tag `v*` a Obtainium; kontrola nové verze přímo ve hře
+  zatím není a rozhodnutí o ní je na uživateli.
+- **Známé drobnosti:** při pěti rybách je poslední ryba ve frontě částečně mimo obraz; stromy a hory
+  se při oddálení nezmenšují; úroveň Hradba (`sumec-2`) jde vyhrát jedním výstřelem.
+- **Další obsah podle návrhu:** prostředí zamrzlé jezero a horský vodopád.
+- Hra vznikla v repu Zenista (větev `ccr-e16e096d-2ifkne`), tam je i historie jednotlivých kroků.
