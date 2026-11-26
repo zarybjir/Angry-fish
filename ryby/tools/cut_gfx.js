@@ -11,7 +11,7 @@ const DIR = path.join(__dirname, 'obrazky'), OUT = path.join(DIR, 'rez');
 const EX = ['klid', 'mrk', 'lek', 'zasah', 'smich'];
 const SRC = {};
 for (const t of ['medvide', 'medved', 'kotlik', 'grizzly']) SRC[t] = EX.map(e => 'bear_' + t + '_' + e);
-for (const t of ['pstruh', 'stika', 'sumec', 'uhor']) SRC[t] = ['fish_' + t + '_0', 'fish_' + t + '_1'];
+for (const t of ['pstruh', 'stika', 'sumec', 'uhor', 'kandiru', 'pelikan']) SRC[t] = ['fish_' + t + '_0', 'fish_' + t + '_1'];
 SRC.sardinka = ['fish_sardinky_0', 'fish_sardinky_1'];
 SRC.ctverzubec = ['fish_ctverzubec_0', 'fish_ctverzubec_1', 'fish_ctverzubec_big'];
 

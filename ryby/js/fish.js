@@ -29,6 +29,17 @@ const ABILITY = {
     g.ev.push({ k: 'ab', m: f.type, x: f.x, y: f.y, r: a.rad });
   },
 
+  // pelikán: pod sebou shodí ryby, padají skoro kolmo; nesrazí se s ním (začínají pod jeho tělem)
+  pelikan(g, f) {
+    const a = FISH.pelikan.ab, d = FISH[a.fish];
+    for (let i = 0; i < a.n; i++) {
+      const e = physFish(g.P, a.fish, f.x + (i - (a.n - 1) / 2) * a.gap, f.y - f.r - d.r - 0.12, f.vx * 0.25, -2);
+      e.used = true;
+      g.extra.push(e);
+    }
+    g.ev.push({ k: 'ab', m: f.type, x: f.x, y: f.y });
+  },
+
   uhor(g, f) {
     const a = FISH.uhor.ab, to = [];
     for (const e of g.P.ents) {

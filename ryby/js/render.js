@@ -241,7 +241,7 @@ const R = {
       c.fillStyle = 'rgba(40,60,80,.6)';
       for (let i = 1; i <= SLING.dots; i++) {
         const t = i * SLING.dotT;
-        c.beginPath(); c.arc(fx + v.x * t, fy + v.y * t + PH.g * t * t / 2, 0.09 - i * 0.008, 0, 7); c.fill();
+        c.beginPath(); c.arc(fx + v.x * t, fy + v.y * t + PH.g * (FISH[q[0]].grav || 1) * t * t / 2, 0.09 - i * 0.008, 0, 7); c.fill();
       }
     }
     this.fish(c, q[0], fx, fy, on ? Math.atan2(v.y, v.x) : 0, 1, g.aiming ? this.time * 12 & 1 : this.time * 2.5 & 1);

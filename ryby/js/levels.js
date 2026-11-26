@@ -306,4 +306,26 @@ const LEVELS = [
     stars: [39000, 49000],
     sol: [[26.5, 0.86], [39, 0.82, 107], [31, 0.62, 58]],
   },
+  {
+    // jeskyně ve skále: dovnitř vede jen nízký tunel u země, kterým projde jen kandiru
+    id: 'kandiru-1', name: 'Tunel', w: 20,
+    fish: ['kandiru', 'kandiru', 'pstruh'],
+    rocks: [[13.75, 1.75, 1.5, 2.5], [15.5, 2.6, 2, 0.8], [17.25, 1.5, 1.5, 3]],
+    blocks: [],
+    bears: [['medvide', 15.5, 0.4]],
+    stars: [11500, 21500],
+    sol: [[10, 0.88]],
+  },
+  {
+    // dvě boudy s kamennými stěnami: zepředu odolají, ledovou střechu prorazí ryby shozené pelikánem
+    id: 'pelikan-1', name: 'Přelet', w: 20,
+    fish: ['pelikan', 'pstruh', 'pstruh'],
+    blocks: [
+      ['kamen', 'sloup', 13.9, 0.8], ['kamen', 'sloup', 15.1, 0.8], ['led', 'deska', 14.5, 1.75],
+      ['kamen', 'sloup', 16.9, 0.8], ['kamen', 'sloup', 18.1, 0.8], ['led', 'deska', 17.5, 1.75],
+    ],
+    bears: [['medvide', 14.5, 0.4], ['medvide', 17.5, 0.4]],
+    stars: [14500, 24500],
+    sol: [[10, 1, 56]],
+  },
 ];

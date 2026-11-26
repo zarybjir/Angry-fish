@@ -109,7 +109,7 @@ class Game {
         if (this.t % 3 === 0 && !f.dead) this.trail.push(f.x, f.y);
         if (f.hit || f.dead) { // první náraz: ryby se přestanou kutálet a brzy zmizí
           this.state = 'settle'; this.hitT = this.t;
-          for (const e of [f, ...this.extra]) if (!e.dead) e.body.setAngularDamping(PH.fishDamp);
+          for (const e of [f, ...this.extra]) if (!e.dead) { e.body.setAngularDamping(PH.fishDamp); e.body.setGravityScale(1); e.body.setLinearDamping(FISH[e.type].land || 0); } // pelikán přistane
         }
       } else if (f && this.t - this.hitT >= PH.fishT) this.dropFish();
       this.calm = physCalm(this.P) ? this.calm + 1 : 0;

@@ -51,6 +51,7 @@ function physFish(P, type, x, y, vx, vy) {
   const f = FISH[type];
   const e = physAdd(P, { kind: 'fish', type, r: f.r, hit: false, used: false }, x, y, 0, new planck.Circle(f.r), f);
   e.body.setLinearVelocity({ x: vx, y: vy });
+  if (f.grav) e.body.setGravityScale(f.grav);
   e.vx = vx; e.vy = vy;
   return e;
 }

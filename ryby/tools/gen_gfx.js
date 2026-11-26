@@ -99,6 +99,7 @@ function fish(type, frame, big) {
   const f = FISH[type], r = (big ? f.ab.r : f.r) * 100, lx = big ? r : r * f.lx, ly = big ? r : r * f.ly;
   // obrázek: hlava na přední hraně těla, ocas za ním, svisle na střed; nafouknutý na střed i vodorovně
   const nm = 'fish_' + type + '_' + (big ? 'big' : frame);
+  if (type === 'pelikan' && !rez[nm]) return pelican(frame);
   if (rez[nm]) { const w = big ? 2.8 * r : 2 * lx + 0.62 * r, h = w * rez[nm][1] / rez[nm][0]; return img(nm, w, big ? -w / 2 : lx * 1.04 - w, -h / 2, [0, 0, 0, 0]); }
   const col = f.col, edge = f.edge, fin = shade(col, -0.22), w = (frame ? 1 : -1) * 0.16 * r, rnd = mulberry32(hash(type));
   const st = `stroke="${edge}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -145,6 +146,22 @@ function fish(type, frame, big) {
   const k = type === 'ctverzubec' ? 1.4 : 1, x1 = type === 'stika' ? lx * 1.15 : type === 'sumec' ? lx + r * 0.6 : lx * k;
   const top = Math.max(ly * 1.7, ly * k), bot = Math.max(ly * k, ly * 0.95 + 0.16 * r, type === 'sumec' ? ly * 0.3 + r * 0.8 : 0);
   add('fish_' + type + '_' + (big ? 'big' : frame), Math.min(tx, -lx * k), -top, x1, bot, s);
+}
+
+// pelikán: bílé tělo, křídlo nahoře / dole podle snímku, velký zobák s vakem
+function pelican(frame) {
+  const f = FISH.pelikan, r = f.r * 100, lx = r * f.lx, ly = r * f.ly, e = f.edge;
+  const st = `stroke="${e}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  const hx = lx * 0.75, hy = -ly * 0.75, hr = r * 0.48, wy = frame ? -ly * 1.3 : ly * 0.6;
+  let s = P`<path d="M${-lx * 0.8},${-ly * 0.2} L${-lx * 1.35},${-ly * 0.5} L${-lx * 1.25},${ly * 0.1}Z" fill="#d8d2c6" ${st}/>`;
+  s += P`<ellipse rx="${lx}" ry="${ly}" fill="${f.col}" ${st}/>`;
+  s += P`<path d="M${hx - hr * 0.6},${hy + hr * 0.8} Q${lx * 0.5},${-ly * 0.2} ${lx * 0.2},${0}" fill="none" stroke="${f.col}" stroke-width="${hr * 1.2}"/>`;
+  s += P`<circle cx="${hx}" cy="${hy}" r="${hr}" fill="${f.col}" ${st}/>`;
+  s += P`<path d="M${hx + hr * 0.6},${hy - hr * 0.2} L${hx + r * 1.9},${hy + hr * 0.1} L${hx + hr * 0.7},${hy + hr * 0.45}Z" fill="#f2a23a" ${st}/>`;
+  s += P`<path d="M${hx + hr * 0.7},${hy + hr * 0.45} Q${hx + r * 1.1},${hy + r * 1.1} ${hx + r * 1.85},${hy + hr * 0.2}" fill="#f6c77a" ${st}/>`;
+  s += P`<circle cx="${hx + hr * 0.2}" cy="${hy - hr * 0.2}" r="${hr * 0.28}" fill="#fff" stroke="${e}" stroke-width="3"/><circle cx="${hx + hr * 0.28}" cy="${hy - hr * 0.18}" r="${hr * 0.14}" fill="#1c1c1c"/>`;
+  s += P`<path d="M${-lx * 0.5},${-ly * 0.1} Q${0},${wy} ${lx * 0.4},${-ly * 0.1}Z" fill="#e2dccf" ${st}/>`;
+  add('fish_pelikan_' + frame, -lx * 1.4, Math.min(-ly * 1.4, hy - hr, wy), hx + r * 1.95, Math.max(ly, hy + r * 1.1, wy), s);
 }
 
 // ---------- bloky ----------

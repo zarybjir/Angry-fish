@@ -48,6 +48,8 @@ Každou změnu poměřuj těmito body. Když je funkce nepodporuje, nejspíš do
 | Čtverzubec | malý, lehký | nafoukne se a odhodí okolí | shluky bloků, kámen |
 | Sumec | velmi těžký | žádná, bourá vahou | kámen |
 | Úhoř | střední | elektrický výboj omráčí medvědy v okolí | medvědi za překážkou |
+| Kandiru | velmi malá | žádná, proklouzne mezerami | medvědi za úzkou mezerou |
+| Pelikán | lehký, plachtí (`grav`) | shodí z vaku tři ryby pod sebe | střechy, cíle kryté zepředu |
 
 Medvědi: medvídě (padne po slabém nárazu), medvěd (střední výdrž), medvěd s přilbou z kotlíku
 (vydrží víc), grizzly (velký, těžký, jako závěr prostředí).
@@ -206,7 +208,7 @@ Android obal načítá hru ze stálého https originu (`WebViewAssetLoader`), ab
 
 ## Stav a otevřené body
 
-Hotovo je všech šest kroků z Pořadí prací (18 úrovní prvního prostředí, Android obal). Co zbývá:
+Hotovo je všech šest kroků z Pořadí prací (20 úrovní prvního prostředí, Android obal). Co zbývá:
 
 - **Neověřeno na zařízení:** zvuky nikdo neposlouchal, gamepad a gesto dvěma prsty nikdo nezkoušel,
   plynulost na telefonu se neměřila. Obtížnost úrovní je odhadnutá jen nástrojem `solve.js`.

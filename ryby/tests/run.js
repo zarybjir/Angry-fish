@@ -268,6 +268,24 @@ test('přeskočení: doznívání doběhne hned a výsledek je stejný jako při
   ok(hits() === h0, 'při přeskočení přibyly drobné nárazy');
 });
 
+test('kandiru: proklouzne nízkým tunelem, kudy pstruh neprojde', () => {
+  const lvl = LEVELS.find(l => l.id === 'kandiru-1'), s = lvl.sol[0];
+  ok(play(lvl, [s]).state === 'won', 'kandiru tunelem neprošla');
+  ok(play({ ...lvl, fish: ['pstruh'] }, [s]).bears === lvl.bears.length, 'pstruh tunelem prošel');
+});
+
+test('pelikán: plachtí dál než pstruh, shodí ryby pod sebe a po dopadu nedojíždí', () => {
+  const dist = f => { const g = lab(f, [], [['medved', 29, 0.55]]); g.shoot(20, 1); while (g.state === 'fly') g.step(); return g.fish.x; };
+  ok(dist('pelikan') > dist('pstruh') * 1.3, 'pelikán neplachtí');
+  const g = lab('pelikan', [], [['medved', 29, 0.55]]), a = FISH.pelikan.ab;
+  g.shoot(20, 1); fly(g, 30);
+  const p = g.fish;
+  ok(g.ability() && g.extra.length === a.n && g.extra.every(e => e.type === a.fish && e.used && e.y < p.y && e.vy < 0), 'ryby se neshodily pod pelikána');
+  while (g.state === 'fly') g.step();
+  const x0 = g.fish.x; fly(g, PH.fishT - 1);
+  ok(!g.fish || g.fish.x - x0 < 3, 'pelikán po dopadu dojíždí ' + (g.fish && (g.fish.x - x0).toFixed(1)) + ' m');
+});
+
 test('medvědi: výdrž roste od medvíděte po grizzlyho', () => {
   const b = BEARS;
   ok(b.medvide.hp < b.medved.hp && b.medved.hp < b.kotlik.hp && b.kotlik.hp < b.grizzly.hp, 'výdrž');

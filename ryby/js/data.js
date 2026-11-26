@@ -63,6 +63,13 @@ const FISH = {
   // výboj zasáhne medvědy v dosahu i přes překážku; na okraji dosahu má poloviční sílu
   uhor:       { r: 0.24, dens: 5, rest: 0.2, fric: 0.4, dmg: { led: 0.8, drevo: 0.8, kamen: 0.4, bear: 1 },
                 ab: { rad: 4, dmg: 18 }, lx: 2.3, ly: 0.5, col: '#d9c23a', belly: '#f6efb5', edge: '#5e5210' },
+  // velmi malá, bez schopnosti: proklouzne mezerami, kam se jiná ryba nevejde; bloky skoro nepoškodí
+  kandiru:    { r: 0.12, dens: 14, rest: 0.2, fric: 0.4, dmg: { led: 0.6, drevo: 0.3, kamen: 0.2, bear: 2 },
+                lx: 1.7, ly: 0.6, col: '#c9b48a', belly: '#efe4c8', edge: '#4a3b22' },
+  // pelikán: plachtí (grav = násobek gravitace), po prvním nárazu přistane (land = tlumení pohybu),
+  // na klepnutí shodí z vaku n ryb typu fish s rozestupem gap
+  pelikan:    { r: 0.36, dens: 3, rest: 0.05, fric: 0.9, grav: 0.35, land: 2.5, dmg: { led: 1, drevo: 0.8, kamen: 0.5, bear: 1 },
+                ab: { n: 3, fish: 'pstruh', gap: 1.5 }, lx: 1.3, ly: 0.9, col: '#f4f1ea', belly: '#e9e2d2', edge: '#3d3a36' },
 };
 
 // medvědi: poloměr, hustota, výdrž, body; hat = přilba z kotlíku
